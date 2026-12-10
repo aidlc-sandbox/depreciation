@@ -1,0 +1,16 @@
+# The repository manifest of this Run: the Target repositories provisioning creates once it is
+# approved. Validated by the product's repository manifest schema. Permissions, teams and
+# rulesets come from the baseline, so they never appear here.
+targets:
+  - id: depreciation-service     # owns profiles, category parameters, account mapping, changes in estimate, runs, projections
+    kind: service
+    repository: depreciation-service
+    scaffolder: service-template
+    consumes: []
+    decision: DEP-AD-001
+  - id: depreciation-app         # the screens of DEP-3.2 for accountants, supervisors and auditors
+    kind: app
+    repository: depreciation-app
+    scaffolder: app-template
+    consumes: [depreciation-service]
+    decision: DEP-AD-001

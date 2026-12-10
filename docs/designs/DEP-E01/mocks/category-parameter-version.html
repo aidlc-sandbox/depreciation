@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- Mock of the screen category-parameter-version of DEP-E01: ds- tags with their inputs and plain HTML for text.
+     The static kit draws it; the adapter renders each declared state to an image. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>MACH version 3 (mock)</title>
+    <meta name="application-title" content="Depreciation" />
+    <meta name="mock-states" content="proposed proposed-own proposed-read-only confirm-approve approving reject-form reject-reason-missing refused-valid-from-taken refused-not-proposed approved rejected loading load-error not-found" />
+  </head>
+  <body>
+    <ds-page-layout pageTitle="MACH version 3" breadcrumbs="Depreciation › Category parameters › MACH version 3" backLink="/category-parameters">
+      <div slot="actions">
+        <ds-button variant="secondary" data-when="proposed confirm-approve approving reject-form reject-reason-missing refused-valid-from-taken">Reject version</ds-button>
+        <ds-button variant="primary" data-when="proposed confirm-approve approving reject-form reject-reason-missing refused-valid-from-taken">Approve version</ds-button>
+        <ds-button variant="secondary" disabled data-tooltip="The version must load before it can be decided" data-when="loading load-error">Reject version</ds-button>
+        <ds-button variant="primary" disabled data-tooltip="The version must load before it can be decided" data-when="loading load-error">Approve version</ds-button>
+      </div>
+
+      <div slot="message">
+        <p role="status" data-when="proposed-own">You proposed this version, so another supervisor must approve or reject it.</p>
+        <p role="status" data-when="approved">Version 3 of MACH approved. It is valid from 01/08/2024.</p>
+        <p role="status" data-when="rejected">Version 3 of MACH rejected. It never becomes valid.</p>
+        <p role="alert" data-when="refused-valid-from-taken">Approval refused: an approved version of MACH already starts on 01/08/2024. Reject this version, or ask for it to be proposed again with another valid-from date.</p>
+        <p role="alert" data-when="refused-not-proposed">Decision refused: this version is no longer proposed. It was approved by d.novak on 03/05/2024 at 09:42.</p>
+        <p role="alert" data-when="not-found">This version does not exist, or belongs to a legal entity you are not authorised for.</p>
+      </div>
+
+      <div slot="content">
+        <section>
+          <h2>Summary</h2>
+          <p role="status" data-when="loading">Loading the version.</p>
+          <dl data-when="proposed proposed-own proposed-read-only confirm-approve approving reject-form reject-reason-missing refused-valid-from-taken refused-not-proposed approved rejected">
+            <dt>State</dt>
+            <dd>
+              <ds-status-badge kind="in-progress" label="Proposed" data-when="proposed proposed-own proposed-read-only confirm-approve approving reject-form reject-reason-missing refused-valid-from-taken"></ds-status-badge>
+              <ds-status-badge kind="success" label="Approved" data-when="approved refused-not-proposed"></ds-status-badge>
+              <ds-status-badge kind="error" label="Rejected" data-when="rejected"></ds-status-badge>
+            </dd>
+            <dt>Legal entity</dt>
+            <dd>LE01</dd>
+            <dt>Category</dt>
+            <dd>MACH</dd>
+            <dt>Version</dt>
+            <dd>3</dd>
+            <dt>Valid from</dt>
+            <dd>01/08/2024</dd>
+            <dt>Valid to</dt>
+            <dd>No end date</dd>
+            <dt>Method</dt>
+            <dd>SL</dd>
+            <dt>Useful life</dt>
+            <dd>9 years</dd>
+            <dt>Declining-balance rate</dt>
+            <dd>None</dd>
+            <dt>Residual value</dt>
+            <dd>5 %</dd>
+            <dt>Low-value eligibility</dt>
+            <dd>No</dd>
+          </dl>
+        </section>
+
+        <section data-when="proposed proposed-own proposed-read-only confirm-approve approving reject-form reject-reason-missing refused-valid-from-taken refused-not-proposed approved rejected">
+          <h2>Proposal and decision</h2>
+          <dl>
+            <dt>Proposed by</dt>
+            <dd>a.rossi</dd>
+            <dt>Proposed at</dt>
+            <dd>01/05/2024 01:30 (your local time, UTC+02:00)</dd>
+            <dt>Reason for the proposal</dt>
+            <dd>Longer useful life agreed after the 2024 asset review.</dd>
+            <dt data-when="approved refused-not-proposed">Approved by</dt>
+            <dd data-when="approved">b.keller</dd>
+            <dd data-when="refused-not-proposed">d.novak</dd>
+            <dt data-when="approved refused-not-proposed">Approved at</dt>
+            <dd data-when="approved">03/05/2024 11:20</dd>
+            <dd data-when="refused-not-proposed">03/05/2024 09:42</dd>
+            <dt data-when="rejected">Rejected by</dt>
+            <dd data-when="rejected">b.keller</dd>
+            <dt data-when="rejected">Rejected at</dt>
+            <dd data-when="rejected">03/05/2024 11:20</dd>
+            <dt data-when="rejected">Reason for the rejection</dt>
+            <dd data-when="rejected">Useful life contradicts the asset review of April 2024.</dd>
+            <dt data-when="proposed proposed-own proposed-read-only confirm-approve approving reject-form reject-reason-missing refused-valid-from-taken">Decision</dt>
+            <dd data-when="proposed proposed-own proposed-read-only confirm-approve approving reject-form reject-reason-missing refused-valid-from-taken">Waiting for a supervisor other than the proposer.</dd>
+          </dl>
+        </section>
+
+        <section data-when="load-error">
+          <h2>Version</h2>
+          <ds-table caption="Version MACH 3 of LE01" error="The version could not be loaded" data-when="load-error"></ds-table>
+        </section>
+      </div>
+    </ds-page-layout>
+
+    <ds-dialog title="Approve category parameters" kind="confirmation" message="Approve version 3 of MACH for LE01, valid from 01/08/2024: method SL, useful life 9 years, residual value 5 %? An approved version can no longer be changed or deleted, and the approval is published to other systems." confirmLabel="Approve version" confirmVariant="primary" data-when="confirm-approve"></ds-dialog>
+    <ds-dialog title="Approve category parameters" kind="confirmation" message="Approve version 3 of MACH for LE01, valid from 01/08/2024: method SL, useful life 9 years, residual value 5 %? An approved version can no longer be changed or deleted, and the approval is published to other systems." confirmLabel="Approve version" confirmVariant="primary" processing data-when="approving"></ds-dialog>
+    <ds-dialog title="Reject category parameters" kind="form" message="Reject version 3 of MACH for LE01? A rejected version never becomes valid." confirmLabel="Reject version" confirmVariant="danger" data-when="reject-form">
+      <ds-form-field label="Reason for the rejection" type="textarea" required hint="At most 500 characters." data-focus>Useful life contradicts the asset review of April 2024.</ds-form-field>
+    </ds-dialog>
+    <ds-dialog title="Reject category parameters" kind="form" message="Reject version 3 of MACH for LE01? A rejected version never becomes valid." confirmLabel="Reject version" confirmVariant="danger" data-when="reject-reason-missing">
+      <ds-form-field label="Reason for the rejection" type="textarea" required hint="At most 500 characters." data-error="Enter the reason for the rejection." data-focus></ds-form-field>
+    </ds-dialog>
+  </body>
+</html>

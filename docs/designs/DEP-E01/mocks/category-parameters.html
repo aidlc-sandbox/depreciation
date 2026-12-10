@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- Mock of the screen category-parameters of DEP-E01: ds- tags with their inputs and plain HTML for text.
+     The static kit draws it; the adapter renders each declared state to an image. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Category parameters (mock)</title>
+    <meta name="application-title" content="Depreciation" />
+    <meta name="mock-states" content="ready loading load-error empty read-only forbidden propose-form propose-invalid propose-period-refused propose-unknown-category proposed" />
+  </head>
+  <body>
+    <ds-page-layout pageTitle="Category parameters" breadcrumbs="Depreciation › Category parameters">
+      <div slot="actions">
+        <ds-button variant="primary"data-when="ready loading load-error empty propose-form propose-invalid propose-period-refused propose-unknown-category proposed">Propose version</ds-button>
+      </div>
+
+      <div slot="filters">
+        <ds-form-field label="Legal entity" type="select" required options="LE01, LE03" data-when="ready loading load-error empty read-only propose-form propose-invalid propose-period-refused propose-unknown-category proposed">LE01</ds-form-field>
+        <ds-form-field label="Legal entity" type="select" required options="LE01, LE03" data-when="forbidden">LE02</ds-form-field>
+        <ds-form-field label="Category" type="text" hint="Category code, such as MACH." data-when="ready loading load-error read-only forbidden propose-form propose-invalid propose-period-refused propose-unknown-category proposed"></ds-form-field>
+        <ds-form-field label="Category" type="text" hint="Category code, such as MACH." data-when="empty">BLDG</ds-form-field>
+        <ds-form-field label="State" type="select" options="All states, Proposed, Approved, Rejected" data-when="ready loading load-error read-only forbidden propose-form propose-invalid propose-period-refused propose-unknown-category proposed">All states</ds-form-field>
+        <ds-form-field label="State" type="select" options="All states, Proposed, Approved, Rejected" data-when="empty">Proposed</ds-form-field>
+        <ds-button variant="secondary">Apply filters</ds-button>
+        <ds-button variant="secondary" data-when="empty">Clear filters</ds-button>
+      </div>
+
+      <div slot="message">
+        <p role="status" data-when="ready read-only">7 versions of the category parameters of LE01.</p>
+        <p role="status" data-when="proposed">Version 2 of FURN proposed for LE01, valid from 01/06/2024. A supervisor other than you must approve or reject it.</p>
+        <p role="alert" data-when="forbidden">Category parameters of LE02 cannot be shown: you are not authorised for this legal entity.</p>
+      </div>
+
+      <div slot="content">
+        <section>
+          <h2>Versions per category</h2>
+          <p data-when="ready loading load-error empty read-only propose-form propose-invalid propose-period-refused propose-unknown-category proposed">A version is valid from its valid-from date until the day before the next approved version. Times are shown in your local time (UTC+02:00). Select a version to see its reasons and, as a supervisor, to approve or reject it.</p>
+          <ds-table caption="Category parameter versions of LE01" pageSize="50" data-when="ready read-only propose-form propose-invalid propose-period-refused propose-unknown-category proposed">
+            <table>
+              <thead>
+                <tr><th>Category</th><th data-type="number">Version</th><th>State</th><th>Method</th><th data-type="number">Life (years)</th><th data-type="number">DB rate (%)</th><th data-type="number">Residual (%)</th><th>Low value</th><th data-type="date">Valid from</th><th data-type="date">Valid to</th><th>Proposed by</th><th>Proposed at</th><th>Decided by</th><th>Decided at</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-type="link">BLDG</td><td data-type="number">1</td><td><ds-status-badge size="small" kind="success" label="Approved"></ds-status-badge></td><td>SL</td><td data-type="number">33</td><td data-type="number">–</td><td data-type="number">10</td><td>No</td><td data-type="date">01/01/2023</td><td data-type="date">–</td><td>Cut-over load</td><td>–</td><td>–</td><td>–</td></tr>
+                <tr><td data-type="link">BLDG</td><td data-type="number">2</td><td><ds-status-badge size="small" kind="error" label="Rejected"></ds-status-badge></td><td>SL</td><td data-type="number">30</td><td data-type="number">–</td><td data-type="number">10</td><td>No</td><td data-type="date">01/06/2024</td><td data-type="date">–</td><td>a.rossi</td><td>02/05/2024 10:05</td><td>b.keller</td><td>03/05/2024 11:20</td></tr>
+                <tr><td data-type="link">LAND</td><td data-type="number">1</td><td><ds-status-badge size="small" kind="success" label="Approved"></ds-status-badge></td><td>NONE</td><td data-type="number">–</td><td data-type="number">–</td><td data-type="number">0</td><td>No</td><td data-type="date">01/01/2023</td><td data-type="date">–</td><td>Cut-over load</td><td>–</td><td>–</td><td>–</td></tr>
+                <tr><td data-type="link">MACH</td><td data-type="number">1</td><td><ds-status-badge size="small" kind="success" label="Approved"></ds-status-badge></td><td>SL</td><td data-type="number">7</td><td data-type="number">–</td><td data-type="number">5</td><td>No</td><td data-type="date">01/01/2023</td><td data-type="date">30/06/2024</td><td>Cut-over load</td><td>–</td><td>–</td><td>–</td></tr>
+                <tr><td data-type="link">MACH</td><td data-type="number">2</td><td><ds-status-badge size="small" kind="success" label="Approved"></ds-status-badge></td><td>SL</td><td data-type="number">8</td><td data-type="number">–</td><td data-type="number">5</td><td>No</td><td data-type="date">01/07/2024</td><td data-type="date">–</td><td>a.rossi</td><td>02/05/2024 09:30</td><td>b.keller</td><td>03/05/2024 09:42</td></tr>
+                <tr><td data-type="link">MACH</td><td data-type="number">3</td><td><ds-status-badge size="small" kind="in-progress" label="Proposed"></ds-status-badge></td><td>SL</td><td data-type="number">9</td><td data-type="number">–</td><td data-type="number">5</td><td>No</td><td data-type="date">01/08/2024</td><td data-type="date">–</td><td>a.rossi</td><td>01/05/2024 01:30</td><td>–</td><td>–</td></tr>
+                <tr data-when="proposed"><td data-type="link">FURN</td><td data-type="number">2</td><td><ds-status-badge size="small" kind="in-progress" label="Proposed"></ds-status-badge></td><td>SL</td><td data-type="number">10</td><td data-type="number">–</td><td data-type="number">0</td><td>Yes</td><td data-type="date">01/06/2024</td><td data-type="date">–</td><td>c.moreau</td><td>10/05/2024 09:30</td><td>–</td><td>–</td></tr>
+                <tr><td data-type="link">VEHI</td><td data-type="number">1</td><td><ds-status-badge size="small" kind="success" label="Approved"></ds-status-badge></td><td>DB</td><td data-type="number">5</td><td data-type="number">40</td><td data-type="number">5</td><td>No</td><td data-type="date">01/01/2023</td><td data-type="date">–</td><td>Cut-over load</td><td>–</td><td>–</td><td>–</td></tr>
+              </tbody>
+            </table>
+          </ds-table>
+          <ds-table caption="Category parameter versions of LE01" loading data-when="loading">
+            <table>
+              <thead>
+                <tr><th>Category</th><th data-type="number">Version</th><th>State</th><th>Method</th><th data-type="number">Life (years)</th><th data-type="number">DB rate (%)</th><th data-type="number">Residual (%)</th><th>Low value</th><th data-type="date">Valid from</th><th data-type="date">Valid to</th><th>Proposed by</th><th>Proposed at</th><th>Decided by</th><th>Decided at</th></tr>
+              </thead>
+            </table>
+          </ds-table>
+          <ds-table caption="Category parameter versions of LE01" error="The category parameters could not be loaded" data-when="load-error"></ds-table>
+          <ds-table caption="Category parameter versions of LE01" emptyMessage="No version of category BLDG is proposed. Clear the filters to see every version." data-when="empty">
+            <table>
+              <thead>
+                <tr><th>Category</th><th data-type="number">Version</th><th>State</th><th>Method</th><th data-type="number">Life (years)</th><th data-type="number">DB rate (%)</th><th data-type="number">Residual (%)</th><th>Low value</th><th data-type="date">Valid from</th><th data-type="date">Valid to</th><th>Proposed by</th><th>Proposed at</th><th>Decided by</th><th>Decided at</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </ds-table>
+          <p data-when="forbidden">No version of LE02 is shown. Choose one of your legal entities and apply the filters again.</p>
+        </section>
+      </div>
+    </ds-page-layout>
+
+    <ds-dialog title="Propose category parameters" kind="form" confirmLabel="Propose version" data-when="propose-form">
+      <ds-form-field label="Category" type="text" required hint="Category code of the Asset Register, such as MACH." data-focus>MACH</ds-form-field>
+      <ds-form-field label="Valid from" type="date" required hint="Not before the start of the earliest open period of LE01.">01/08/2024</ds-form-field>
+      <ds-form-field label="Method" type="select" required options="SL, DB, NONE">SL</ds-form-field>
+      <ds-form-field label="Useful life (years)" type="number" required min="1" max="50" hint="Whole years from 1 to 50, for SL and DB.">9</ds-form-field>
+      <ds-form-field label="Declining-balance rate (%)" type="number" min="0" max="100" hint="Required for DB; leave empty for SL and NONE."></ds-form-field>
+      <ds-form-field label="Residual value (%)" type="number" required min="0" max="50" hint="From 0 to 50, up to two decimals.">5</ds-form-field>
+      <ds-form-field label="Low-value eligibility" type="select" required options="Yes, No">No</ds-form-field>
+      <ds-form-field label="Reason for the proposal" type="textarea" required hint="At most 500 characters.">Longer useful life agreed after the 2024 asset review.</ds-form-field>
+    </ds-dialog>
+
+    <ds-dialog title="Propose category parameters" kind="form" confirmLabel="Propose version" data-when="propose-invalid">
+      <ds-form-field label="Category" type="text" required hint="Category code of the Asset Register, such as MACH.">VEHI</ds-form-field>
+      <ds-form-field label="Valid from" type="date" required hint="Not before the start of the earliest open period of LE01.">01/08/2024</ds-form-field>
+      <ds-form-field label="Method" type="select" required options="SL, DB, NONE">DB</ds-form-field>
+      <ds-form-field label="Useful life (years)" type="number" required min="1" max="50" hint="Whole years from 1 to 50, for SL and DB." data-error="Enter a whole number of years from 1 to 50." data-focus>51</ds-form-field>
+      <ds-form-field label="Declining-balance rate (%)" type="number" min="0" max="100" hint="Required for DB; leave empty for SL and NONE." data-error="Enter a rate greater than 0 and at most 100 for the declining-balance method."></ds-form-field>
+      <ds-form-field label="Residual value (%)" type="number" required min="0" max="50" hint="From 0 to 50, up to two decimals." data-error="Enter a residual value from 0 to 50 with up to two decimals.">50.01</ds-form-field>
+      <ds-form-field label="Low-value eligibility" type="select" required options="Yes, No">No</ds-form-field>
+      <ds-form-field label="Reason for the proposal" type="textarea" required hint="At most 500 characters.">Rate review.</ds-form-field>
+    </ds-dialog>
+
+    <ds-dialog title="Propose category parameters" kind="form" confirmLabel="Propose version" data-when="propose-period-refused">
+      <ds-form-field label="Category" type="text" required hint="Category code of the Asset Register, such as MACH.">MACH</ds-form-field>
+      <ds-form-field label="Valid from" type="date" required hint="Not before the start of the earliest open period of LE01." data-error="30/04/2024 is before the earliest open period of LE01, which starts on 01/05/2024." data-focus>30/04/2024</ds-form-field>
+      <ds-form-field label="Method" type="select" required options="SL, DB, NONE">SL</ds-form-field>
+      <ds-form-field label="Useful life (years)" type="number" required min="1" max="50" hint="Whole years from 1 to 50, for SL and DB.">9</ds-form-field>
+      <ds-form-field label="Declining-balance rate (%)" type="number" min="0" max="100" hint="Required for DB; leave empty for SL and NONE."></ds-form-field>
+      <ds-form-field label="Residual value (%)" type="number" required min="0" max="50" hint="From 0 to 50, up to two decimals.">5</ds-form-field>
+      <ds-form-field label="Low-value eligibility" type="select" required options="Yes, No">No</ds-form-field>
+      <ds-form-field label="Reason for the proposal" type="textarea" required hint="At most 500 characters.">Longer useful life agreed after the 2024 asset review.</ds-form-field>
+    </ds-dialog>
+
+    <ds-dialog title="Propose category parameters" kind="form" confirmLabel="Propose version" data-when="propose-unknown-category">
+      <ds-form-field label="Category" type="text" required hint="Category code of the Asset Register, such as MACH." data-error="XYZ is not a category of the Asset Register." data-focus>XYZ</ds-form-field>
+      <ds-form-field label="Valid from" type="date" required hint="Not before the start of the earliest open period of LE01.">01/08/2024</ds-form-field>
+      <ds-form-field label="Method" type="select" required options="SL, DB, NONE">SL</ds-form-field>
+      <ds-form-field label="Useful life (years)" type="number" required min="1" max="50" hint="Whole years from 1 to 50, for SL and DB.">9</ds-form-field>
+      <ds-form-field label="Declining-balance rate (%)" type="number" min="0" max="100" hint="Required for DB; leave empty for SL and NONE."></ds-form-field>
+      <ds-form-field label="Residual value (%)" type="number" required min="0" max="50" hint="From 0 to 50, up to two decimals.">5</ds-form-field>
+      <ds-form-field label="Low-value eligibility" type="select" required options="Yes, No">No</ds-form-field>
+      <ds-form-field label="Reason for the proposal" type="textarea" required hint="At most 500 characters.">New category in use at LE01.</ds-form-field>
+    </ds-dialog>
+  </body>
+</html>

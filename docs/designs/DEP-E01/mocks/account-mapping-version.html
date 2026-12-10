@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- Mock of the screen account-mapping-version of DEP-E01: ds- tags with their inputs and plain HTML for text.
+     The static kit draws it; the adapter renders each declared state to an image. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>VEHI account mapping version 2 (mock)</title>
+    <meta name="application-title" content="Depreciation" />
+    <meta name="mock-states" content="proposed proposed-own proposed-read-only confirm-approve approving reject-form reject-reason-missing refused-valid-from-taken refused-not-proposed approved rejected loading load-error not-found" />
+  </head>
+  <body>
+    <ds-page-layout pageTitle="VEHI account mapping version 2" breadcrumbs="Depreciation › Account mapping › VEHI version 2" backLink="/account-mapping">
+      <div slot="actions">
+        <ds-button variant="secondary" data-when="proposed confirm-approve approving reject-form reject-reason-missing refused-valid-from-taken">Reject version</ds-button>
+        <ds-button variant="primary" data-when="proposed confirm-approve approving reject-form reject-reason-missing refused-valid-from-taken">Approve version</ds-button>
+        <ds-button variant="secondary" disabled data-tooltip="The version must load before it can be decided" data-when="loading load-error">Reject version</ds-button>
+        <ds-button variant="primary" disabled data-tooltip="The version must load before it can be decided" data-when="loading load-error">Approve version</ds-button>
+      </div>
+
+      <div slot="message">
+        <p role="status" data-when="proposed-own">You proposed this version, so another supervisor must approve or reject it.</p>
+        <p role="status" data-when="approved">Version 2 of the account mapping of VEHI approved. It is valid from period 2024-P07.</p>
+        <p role="status" data-when="rejected">Version 2 of the account mapping of VEHI rejected. It never becomes valid.</p>
+        <p role="alert" data-when="refused-valid-from-taken">Approval refused: an approved version of VEHI already starts in period 2024-P07. Reject this version, or ask for it to be proposed again from another period.</p>
+        <p role="alert" data-when="refused-not-proposed">Decision refused: this version is no longer proposed. It was approved by d.novak on 03/05/2024 at 09:42.</p>
+        <p role="alert" data-when="not-found">This version does not exist, or belongs to a legal entity you are not authorised for.</p>
+      </div>
+
+      <div slot="content">
+        <section>
+          <h2>Summary</h2>
+          <p role="status" data-when="loading">Loading the version.</p>
+          <dl data-when="proposed proposed-own proposed-read-only confirm-approve approving reject-form reject-reason-missing refused-valid-from-taken refused-not-proposed approved rejected">
+            <dt>State</dt>
+            <dd>
+              <ds-status-badge kind="in-progress" label="Proposed" data-when="proposed proposed-own proposed-read-only confirm-approve approving reject-form reject-reason-missing refused-valid-from-taken"></ds-status-badge>
+              <ds-status-badge kind="success" label="Approved" data-when="approved refused-not-proposed"></ds-status-badge>
+              <ds-status-badge kind="error" label="Rejected" data-when="rejected"></ds-status-badge>
+            </dd>
+            <dt>Legal entity</dt>
+            <dd>LE01</dd>
+            <dt>Category</dt>
+            <dd>VEHI</dd>
+            <dt>Version</dt>
+            <dd>2</dd>
+            <dt>Valid from period</dt>
+            <dd>2024-P07</dd>
+            <dt>Depreciation expense account</dt>
+            <dd>682350, confirmed by the general ledger on 02/05/2024</dd>
+            <dt>Accumulated depreciation account</dt>
+            <dd>124300, confirmed by the general ledger on 02/05/2024</dd>
+            <dt>Disposal clearing account</dt>
+            <dd>129900, confirmed by the general ledger on 02/05/2024</dd>
+          </dl>
+        </section>
+
+        <section data-when="proposed proposed-own proposed-read-only confirm-approve approving reject-form reject-reason-missing refused-valid-from-taken refused-not-proposed approved rejected">
+          <h2>Proposal and decision</h2>
+          <dl>
+            <dt>Proposed by</dt>
+            <dd>a.rossi</dd>
+            <dt>Proposed at</dt>
+            <dd>01/05/2024 01:30 (your local time, UTC+02:00)</dd>
+            <dt>Reason for the proposal</dt>
+            <dd>Vehicle depreciation expense moves to a new cost account from July 2024.</dd>
+            <dt data-when="approved refused-not-proposed">Approved by</dt>
+            <dd data-when="approved">b.keller</dd>
+            <dd data-when="refused-not-proposed">d.novak</dd>
+            <dt data-when="approved refused-not-proposed">Approved at</dt>
+            <dd data-when="approved">03/05/2024 11:20</dd>
+            <dd data-when="refused-not-proposed">03/05/2024 09:42</dd>
+            <dt data-when="rejected">Rejected by</dt>
+            <dd data-when="rejected">b.keller</dd>
+            <dt data-when="rejected">Rejected at</dt>
+            <dd data-when="rejected">03/05/2024 11:20</dd>
+            <dt data-when="rejected">Reason for the rejection</dt>
+            <dd data-when="rejected">The new expense account is not yet agreed with Group Accounting.</dd>
+            <dt data-when="proposed proposed-own proposed-read-only confirm-approve approving reject-form reject-reason-missing refused-valid-from-taken">Decision</dt>
+            <dd data-when="proposed proposed-own proposed-read-only confirm-approve approving reject-form reject-reason-missing refused-valid-from-taken">Waiting for a supervisor other than the proposer.</dd>
+          </dl>
+        </section>
+
+        <section data-when="load-error">
+          <h2>Version</h2>
+          <ds-table caption="Account mapping version VEHI 2 of LE01" error="The version could not be loaded" data-when="load-error"></ds-table>
+        </section>
+      </div>
+    </ds-page-layout>
+
+    <ds-dialog title="Approve account mapping" kind="confirmation" message="Approve version 2 of the account mapping of VEHI for LE01, valid from period 2024-P07: expense account 682350, accumulated depreciation account 124300, disposal clearing account 129900? An approved version can no longer be changed or deleted, and the approval is published to other systems." confirmLabel="Approve version" confirmVariant="primary" data-when="confirm-approve"></ds-dialog>
+    <ds-dialog title="Approve account mapping" kind="confirmation" message="Approve version 2 of the account mapping of VEHI for LE01, valid from period 2024-P07: expense account 682350, accumulated depreciation account 124300, disposal clearing account 129900? An approved version can no longer be changed or deleted, and the approval is published to other systems." confirmLabel="Approve version" confirmVariant="primary" processing data-when="approving"></ds-dialog>
+    <ds-dialog title="Reject account mapping" kind="form" message="Reject version 2 of the account mapping of VEHI for LE01? A rejected version never becomes valid." confirmLabel="Reject version" confirmVariant="danger" data-when="reject-form">
+      <ds-form-field label="Reason for the rejection" type="textarea" required hint="At most 500 characters." data-focus>The new expense account is not yet agreed with Group Accounting.</ds-form-field>
+    </ds-dialog>
+    <ds-dialog title="Reject account mapping" kind="form" message="Reject version 2 of the account mapping of VEHI for LE01? A rejected version never becomes valid." confirmLabel="Reject version" confirmVariant="danger" data-when="reject-reason-missing">
+      <ds-form-field label="Reason for the rejection" type="textarea" required hint="At most 500 characters." data-error="Enter the reason for the rejection." data-focus></ds-form-field>
+    </ds-dialog>
+  </body>
+</html>

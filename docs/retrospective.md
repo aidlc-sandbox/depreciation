@@ -34,6 +34,7 @@ findings:
       - "red-draft:7586750068"
       - "review:6280122412"
       - "review:6280122846"
+      - "review:6281245901"
     cause: skill
     target:
       repository: aidlc-sandbox/aidlc

@@ -70,8 +70,7 @@ findings:
     evidence:
       - red-draft:7586459787
       - review:6280122412
-    cause: missing-check
-    improvement: DEP-I05
+    cause: none
 ---
 
 # Retrospective of the Run DEP
@@ -81,10 +80,10 @@ four document Stages and its Amendment each passed their Gate the first time, an
 stories passed on each Target the first time. The evidence pack holds 21 events: 14 runs with
 refused tool calls (99 refused command lines), one Gap, three red drafts and three "Request
 changes" reviews, all on the first story's code. Seven Findings explain them and one defect the
-Architecture Gate approved, and five Improvements correct them. The causes land on the Product
-instruction file, the Architecture Agent's definition, the Target checks workflow, the Devkit's
-application template and a missing self-check. One chain, the service build that could not run
-in the Agent's shell, was already corrected during the Run.
+Architecture Gate approved, and four Improvements correct them. The causes land on the Product
+instruction file, the Architecture Agent's definition, the Target checks workflow and the Devkit's
+application template. One chain, the service build that could not run in the Agent's shell, was
+already corrected during the Run, and one, the broken deployment descriptor, was a one-off slip.
 
 ## Findings
 
@@ -315,7 +314,7 @@ The limit belongs once in the template that every application starts from.
 
 ### DEP-F07 · An edit broke the service's deployment descriptor, which the Agent had no way to build
 
-**Kind:** friction · **Cause:** missing check · **Improvement:** [DEP-I05](#dep-i05--check-the-deployment-descriptors-in-the-service-self-check)
+**Kind:** friction · **Cause:** none (a one-off slip) · No Improvement.
 
 **Evidence:**
 [red-draft:7586459787](https://github.com/aidlc-sandbox/depreciation-service/pull/1#issuecomment-7586459787)
@@ -332,12 +331,13 @@ to `deploy/` when a story changes the service's configuration. Its self-check ru
 `deploy/`. The Agent's commands are `./mvnw` and `node`, and the Maven build does not read
 `deploy/`, so neither it nor the self-check sees the descriptor. CI's `deployment` check runs
 `kustomize build` and `kubeconform` on every overlay, and the first time anything read the file
-was on the draft. The Revision's reply says so: "`kustomize build` cannot run in this run". A
-deterministic check in the self-check would have caught it in the Agent's own run.
+was on the draft. The Revision's reply says so: "`kustomize build` cannot run in this run". Yet
+the later code pull requests that added the Asset Register's and Ledger Postings' addresses to
+the same literals, with the same commands and the same self-check, had no red draft. The slip was
+in one edit, not in what the Agent is given, so nothing is left to correct.
 
-> **Assumption Q5.** The cause is the missing check. The Product steward may read it as a one-off
-> slip of an edit (`none`), since the later code pull requests that added the Asset Register's and
-> Ledger Postings' addresses to the same literals had no red draft.
+> **Decided Q5.** A one-off slip of an edit: the cause is `none`, and no Improvement adds a check
+> of `deploy/` to the self-check, since later stories changed the same literals with no red draft.
 
 ## Improvements
 
@@ -478,29 +478,4 @@ jest.setTimeout(60000) itself, since an app may not change its Jest
 configuration. Set the limit once in the template.
 
 Improvement: aidlc-sandbox/depreciation#DEP-I04
-```
-
-### DEP-I05 · Check the deployment descriptors in the service self-check
-
-**Supported by:** DEP-F07 (a single Finding). **Cause:** missing check. No diff. The rule a
-script should check: `target-checks.ts self-check`, which the code-service Skill runs in the
-Agent's own run, should check `deploy/` of a service the way CI's `deployment` check would fail
-on it, with no `kustomize` binary. Each `kustomization.yaml` under `deploy/` parses as YAML, holds
-only keys kustomize knows, and names resources and bases that exist. Every entry of a
-`configMapGenerator`'s or `secretGenerator`'s `literals` is a string of the form `KEY=VALUE`, so
-an `options:` glued to a literal fails. Each overlay's `resources` reaches `deploy/base`. It
-prints a line starting with `ok` when they hold, like the self-check's other lines, and names the
-file and line otherwise.
-
-Commit message:
-
-```text
-Check a service's deploy/ in the Code Agent's self-check
-
-In the Run DEP an edit glued options: to a configMapGenerator literal,
-and only CI's deployment check saw it, since the Agent cannot run
-kustomize. Check what that check fails on that needs no kustomize, in
-target-checks.ts self-check.
-
-Improvement: aidlc-sandbox/depreciation#DEP-I05
 ```

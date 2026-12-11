@@ -74,6 +74,12 @@ findings:
     cause: agent-definition
     target: { repository: aidlc-sandbox/aidlc, path: product/agents/architecture.md }
     improvement: DEP-I06
+  - id: DEP-F08
+    kind: missed-by-gate
+    breaks: { artifact: docs/contracts/depreciation-service/asyncapi.yaml, rule: INT-016 }
+    cause: agent-definition
+    target: { repository: aidlc-sandbox/aidlc, path: product/agents/architecture.md }
+    improvement: DEP-I06
 ---
 
 # Retrospective of the Run DEP
@@ -81,12 +87,15 @@ findings:
 The Run delivered the epic DEP-E01 through 15 Work items. The document Stages (Planning,
 Architecture, Stories, Design and the Amendment) all passed their Gates on the first pass, and so
 did eight of the ten code Work items, counting the two that followed the changed Contract. The evidence pack holds 21 events: 14 sets of refused tool
-calls, 3 red drafts, 3 requests for changes and 1 Gap. Seven Findings explain them, and six
-Improvements are proposed. Most of the causes are in how the Agents' shell is set up and
-explained: the Product instruction file, the adapter's sandbox and the red-draft comment. The
-rest are one Devkit default and one missing read in an Agent definition. One Finding is already
-corrected on `main`. Auditing the approved Artifacts against their Skills' self-checks found no
-defect that the Gates approved.
+calls, 3 red drafts, 3 requests for changes and 1 Gap. Seven Findings explain them, an eighth
+reports a defect the Architecture Gate approved, and six Improvements are proposed. Most of the
+causes are in how the Agents' shell is set up and explained: the Product instruction file, the
+adapter's sandbox and the red-draft comment. The rest are one Devkit default and one missing read
+in an Agent definition, which explains both the Gap and the defect. One Finding is already
+corrected on `main`. Auditing the approved Artifacts against their Skills' self-checks and the
+Standards rules they cite found one defect that a Gate approved. The Contract on `main` still
+names nine fields of Catalog messages differently from the integration specifications that
+publish them, against INT-016 (DEP-F08).
 
 ## Findings
 
@@ -315,14 +324,69 @@ therefore invented the field names. It said so in its Open question Q3, "Are the
 of the three Catalog services right?", and proposed the alternative "Give the Architecture Stage
 the three integration specifications". The Architect approved with that assumption. The service's
 Agent, which reads the approved entries' `integration.md`, found the mismatch on its first story.
-The same assumption covers the messages of `asset-register` and `ledger-postings`, which later
-epics consume.
+The Amendment corrected only the message the Gap named. The same assumption still stands on
+`main` for the messages of `asset-register` and `ledger-postings`, and nine of their fields are
+wrong: DEP-F08 lists them.
 
 > **Assumption Q5.** The cause is the Agent definition's `reads`: without the integration
 > specifications, no Skill wording could have produced the right fields. The alternative is the
 > Gate: tell the Architect not to approve a Contract whose consumed payloads rest on an Open
 > question about a Catalog entry's fields. That would still have left the Agent unable to answer
 > the question.
+
+### DEP-F08 · The Contract on `main` still names nine fields of Asset Register and Ledger Postings messages differently from their integration specifications
+
+**Kind:** missed by the Gate · **Breaks:** the Contract `depreciation-service`
+(`docs/contracts/depreciation-service/asyncapi.yaml`) against INT-016, "A microservice shall
+consume another microservice only through the operations, events and commands of that service's
+published integration specification" · **Cause:** Agent definition · **Target:**
+`product/agents/architecture.md` ·
+**Improvement:** [DEP-I06](#dep-i06--let-the-architecture-agent-read-the-catalogs-integration-specifications)
+
+**The audit:** every consumed and sent Catalog message of the Contract on `main`, checked field by
+field against section 4 or 5 of its entry's `integration.md` at `v0.6.0`:
+
+| Message | The Contract says | The integration specification publishes | Contract line |
+| --- | --- | --- | --- |
+| `AssetCostAdjusted`, consumed | `adjustmentAmount`, required | `deltaAmount` (`asset-register`, section 4) | [892](blob:docs/contracts/depreciation-service/asyncapi.yaml#L892) |
+| `AssetTakenOutOfUse`, consumed | `outOfUseDate`, required | `date`, the first day out of use | [920](blob:docs/contracts/depreciation-service/asyncapi.yaml#L920) |
+| `AssetReturnedToUse`, consumed | `returnToUseDate`, required | `date`, the first day back in use | [944](blob:docs/contracts/depreciation-service/asyncapi.yaml#L944) |
+| `AssetTransferred`, consumed | `costCentre`, the new cost centre | `newCostCentre`, next to `previousCostCentre` | [997](blob:docs/contracts/depreciation-service/asyncapi.yaml#L997) |
+| `AssetTransferred`, consumed | `location`, the new location | `newLocation`, next to `previousLocation` | [1000](blob:docs/contracts/depreciation-service/asyncapi.yaml#L1000) |
+| `PostingBatchRequested`, sent | `period` | `periodNumber` (`ledger-postings`, section 4) | [795](blob:docs/contracts/depreciation-service/asyncapi.yaml#L795) |
+| `PostingBatchRequested`, sent | `currency` on the batch, required, and none on a line | `lines[].currency` on each line, and none on the batch | [806](blob:docs/contracts/depreciation-service/asyncapi.yaml#L806) |
+| `PostingBatchRequested`, sent | `lines[].account`, required | `lines[].accountCode` | [818](blob:docs/contracts/depreciation-service/asyncapi.yaml#L818) |
+| `PostingBatchRejected`, consumed | `lineReasons[].reasonCodes`, required | `lineReasons[].reasons` (`ledger-postings`, section 5) | [1097](blob:docs/contracts/depreciation-service/asyncapi.yaml#L1097) |
+
+`PostingBatchRejected` also lacks `batchReasons`, where Ledger Postings puts the reasons that
+concern the whole batch (`PERIOD_CLOSED`, `BATCH_UNBALANCED`, `BATCH_ID_REUSED`, ...). As the
+Contract stands, a batch rejected for a closed period reaches Depreciation with no reason it
+reads. The other messages match: `AssetCapitalised`, `AssetDisposed`, `PostingBatchAccepted`,
+and `FiscalPeriodStatusChanged` as the Amendment corrected it. The Asset Register's `revision`,
+which every asset event carries, is declared on none of them, which INT-015 allows a consumer.
+
+**Chain of causes:** The Contract cites INT-016 in its own descriptions, and the decisions
+DEP-AD-003, DEP-AD-004 and DEP-AD-005, which motivate these messages, list it in `standards`.
+Yet it relies on field names that the published specifications do not state. The cause is the
+same as for DEP-F07. The architecture Agent definition reads only `catalog.capabilities`, and
+the `capabilities.md` of `asset-register` and `ledger-postings` name the messages but give their
+fields only in words ("legal entity, fiscal period, posting date, source system, lines"). So the
+Agent took the names from the specification's notices (DEP-19.1) and from its own wording. It
+marked this as the Architecture pull request's own Q3, in a comment on
+[line 784](blob:docs/contracts/depreciation-service/asyncapi.yaml#L784), and left the check of
+every field name to Code. The Architecture Gate approved with that Q3, and so accepted the
+assumption.
+The Gap on `FiscalPeriodStatusChanged` started an Amendment that corrected only the message it
+named, and the comment on line 784 still stands on `main`. No event of the pack records these
+nine fields, because the stories of DEP-E01 consume only the Fiscal Calendar's notice and send
+no posting batch. On `main` of `depreciation-service`, only the copy of the Contract names these
+messages: no code consumes the asset events or sends a batch. The epics DEP-E03 and DEP-E05
+build against them next. With the names as they are, every real notice missing a required field
+would be dead-lettered (INT-018). A posting batch would carry neither `periodNumber` nor
+`accountCode` nor a currency on its lines, so it would not match the command Ledger Postings
+validates. With `catalog.integration` in the architecture Agent's `reads` (DEP-I06), the Agent
+would have taken every name from section 4 or 5 of the entry, as the service's Agent did when it
+reported the Gap.
 
 ## Improvements
 
@@ -472,7 +536,7 @@ Improvement: aidlc-sandbox/depreciation#DEP-I05
 
 ### DEP-I06 · Let the Architecture Agent read the Catalog's integration specifications
 
-**Supported by:** DEP-F07 (a single Finding). **Cause:** Agent definition. **Changes:**
+**Supported by:** DEP-F07 and DEP-F08. **Cause:** Agent definition. **Changes:**
 `aidlc-sandbox/aidlc`, `product/agents/architecture.md`.
 
 ````diff
@@ -494,10 +558,11 @@ Commit message:
 ```text
 Let the Architecture Agent read the Catalog's integration.md
 
-The Contract of the Run DEP invented the fields of a consumed
-Fiscal Calendar event, because its payload is only in integration.md,
-which the Agent could not read; a Gap and an Amendment followed
-(DEP-F07).
+The Contract of the Run DEP invented the fields of Catalog messages,
+because their payloads are only in integration.md, which the Agent
+could not read. A Gap and an Amendment followed for the Fiscal
+Calendar's event (DEP-F07), and nine fields of Asset Register and
+Ledger Postings messages are still wrong on main (DEP-F08).
 
 Improvement: aidlc-sandbox/depreciation#DEP-I06
 ```

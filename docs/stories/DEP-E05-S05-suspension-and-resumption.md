@@ -2,7 +2,7 @@
 id: DEP-E05-S05
 title: Suspend and resume depreciation with the use of the asset
 epic: DEP-E05
-covers: [DEP-BR-001, DEP-BR-002, DEP-BR-004, DEP-BR-014, DEP-BR-084, DEP-BR-085, DEP-BR-086, DEP-BR-087, DEP-BR-111, DEP-BR-112, DEP-BR-113, DEP-BR-114, DEP-BR-118, DEP-14.1]
+covers: [DEP-BR-001, DEP-BR-002, DEP-BR-004, DEP-BR-014, DEP-BR-016, DEP-BR-049, DEP-BR-084, DEP-BR-085, DEP-BR-086, DEP-BR-087, DEP-BR-111, DEP-BR-112, DEP-BR-113, DEP-BR-114, DEP-BR-118, DEP-14.1]
 decisions: [DEP-AD-001, DEP-AD-003, DEP-AD-006, DEP-AD-007, DEP-AD-008, DEP-AD-010]
 tasks:
   - id: DEP-E05-S05-T1
@@ -43,8 +43,8 @@ depreciation 550.00 and NBV 2,450.00 at the end of 2026-P05.
    > **Assumption Q3.** The text after DEP-BR-088 says the report of "the period in which a profile is suspended or resumes" lists it, without saying whether that is the period that contains the out-of-use date or the first suspended period. Assumed: the first suspended period for a suspension (the period from which the state is `SUSPENDED`) and the period of resumption for a resumption. Alternative: the period that contains the out-of-use date or return-to-use date.
 5. **DEP-BR-087, DEP-BR-014.** Given FA-00031001 is `SUSPENDED` with accumulated depreciation 1,100.00, when the notice that it returned to use on 2026-09-15 is received, then the profile is `ACTIVE`, the return-to-use date 2026-09-15 and the period of resumption 2026-P10 are recorded, and depreciation resumes in 2026-P10, the period following the one that contains the return date.
 6. **DEP-BR-087, DEP-BR-085.** Given the profile of criterion 5, when the runs of 2026-P10, 2026-P11 and 2026-P12 are posted, then 2026-P06 to 2026-P09 have no depreciation and are not caught up, each of the three periods depreciates 108.89, the depreciation of 2026 is 826.67 in total (500.00 for P01 to P05 and 326.67 for P10 to P12), and accumulated depreciation at the end of 2026 is 1,426.67 and NBV 4,573.33.
-   > **Assumption Q4.** The specification does not say how the period amount is determined after a resumption: whether it starts a new segment (DEP-BR-016) and whether the planned end period moves (DEP-BR-087 is silent; DEP-BR-077 and DEP-BR-070 keep it for other recalculations). Assumed: a new segment starts at the period of resumption with R = 4,900.00 (depreciable base less accumulated depreciation), m = 3 (2026-P10 to P12), M = 45 (2026-P10 to the unchanged planned end period 2030-P06), year amount 4,900.00 × 3 / 45 = 326.67 and period amount 108.89.
-7. **DEP-BR-087, DEP-BR-049.** Given the resumption of criterion 5, when the run report of 2026-P10 is shown, then FA-00031001 is among the profiles whose state changed in the period, as resumed, and is no longer in the list of suspended profiles.
+   > **Decided (Clarification of DEP-BR-087).** The resumption is a recalculation: the segment in force ends with 2026-P05 and a new segment starts at 2026-P10 (DEP-BR-016) with R = 4,900.00 (unchanged by the suspension, DEP-BR-085), m = 3 (2026-P10 to P12), M = 45 (2026-P10 to the unchanged planned end period 2030-P06), year amount 4,900.00 × 3 / 45 = 326.67 and period amount 108.89. The suspended periods are not caught up and the planned end period does not move.
+7. **DEP-BR-087, DEP-BR-049.** Given the resumption of criterion 5, when the run report of 2026-P10 is shown, then FA-00031001 is among the profiles whose state changed in the period, as resumed, is no longer in the list of suspended profiles, and is listed among the recalculations with R 4,900.00, m 3, M 45 and the new period amount 108.89.
 8. **DEP-BR-087.** Given an asset taken out of use on 2026-05-10 and returned to use on 2026-05-25, both notices processed, when the runs of 2026-P05 and 2026-P06 are calculated, then no period is suspended, the profile is `ACTIVE`, and 2026-P06 is depreciated 100.00 as in the general rules.
 9. **DEP-BR-084, DEP-BR-014.** Given a profile that is not `ACTIVE` (for example `PENDING`, `HELD` or `FULLY_DEPRECIATED`), when a notice that the asset was taken out of use is received, then the profile is not suspended, it stays in its state, and the notice is listed as a notice exception to the accountant.
    > **Assumption Q5.** DEP-BR-014 allows `SUSPENDED` only from `ACTIVE` and DEP-BR-114 only speaks of notices for an asset without profile. Assumed: a notice that cannot be applied to the state of the profile is held and reported as a notice exception, not applied and not dropped. Alternative: it is applied to a `FULLY_DEPRECIATED` profile as well.
@@ -65,8 +65,9 @@ The service takes the notices of taking out of use and return to use once each. 
 full the period that contains the out-of-use date, sets the profile to `SUSPENDED` from the next
 period with the date, the reason and the first suspended period, calculates nothing for it in any
 run and keeps its accumulated depreciation and NBV; it sets the profile to `ACTIVE` on the return
-notice, with the return date and the period of resumption, and depreciates from the period after
-the return date without catching up the suspended periods. It lists the suspended profiles in each
+notice, with the return date and the period of resumption, and from the period after the return date
+starts a new segment on the remaining depreciable amount, spread over the periods left up to the
+unchanged planned end period, without catching up the suspended periods. It lists the suspended profiles in each
 run with date, reason and first suspended period, reports their number and total NBV by category
 and lists the profiles whose state changed in the period. It publishes `DepreciationSuspended` and
 `DepreciationResumed` once each, after the change is recorded. A notice for a profile whose state

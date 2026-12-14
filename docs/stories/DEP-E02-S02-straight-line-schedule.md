@@ -41,8 +41,6 @@ balance method is S03 and low-value assets are S04.
 11. **DEP-BR-002.** Given a user authorised for LE01 only, when they ask for the schedule of a profile of LE02, then it is refused.
 12. **DEP-3.2, DEP-UF-01.** Given a profile, when an authorised user opens the Schedule view, then it shows the periods up to the planned end period grouped by fiscal year with the year amount, the depreciation in the year, the accumulated depreciation and the NBV at year end, each period showing its amount, accumulated depreciation, NBV and whether it is posted, calculated or projected; as long as no run has been posted every period is projected.
 
-> **Assumption Q6.** The schedule of the Contract carries, per segment, R, m, M, the year amount and the period amount, but not the method applied (`DB`, `SL`, switched), which DEP-EX-03 gives per fiscal year. I assume each segment of the schedule also states the method applied; see the Gap on the Contract in the pull request.
-
 ## Tasks
 
 ### DEP-E02-S02-T1 Calculate the straight-line schedule of a profile
@@ -57,7 +55,8 @@ is R times m divided by M, rounded half-up and divided evenly by m, rounded half
 base less the accumulated depreciation of the schedule so far, so differences of rounding
 carry forward. The planned end period takes the remaining depreciable amount, and no period
 amount exceeds the remaining depreciable amount. It returns the periods with amounts,
-accumulated depreciation and NBV, the year subtotals and the segments with R, m and M, and
+accumulated depreciation and NBV, the year subtotals and the segments with R, m and M and the
+method applied (`STRAIGHT_LINE` for every segment of an `SL` profile), and
 nothing for a profile that is not depreciated. It refuses legal entities that do not fit the
 user and gives the auditor reading only.
 

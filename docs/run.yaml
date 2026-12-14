@@ -1,3 +1,5 @@
 # The Run scope: the epics this Run takes beyond Architecture, all of the Plan's or the named
 # ones. Changed only through a pull request that the scope dispatch of aidlc-sandbox/aidlc opens.
 - DEP-E01
+- DEP-E02
+- DEP-E05

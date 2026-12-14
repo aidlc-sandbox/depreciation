@@ -1,10 +1,10 @@
 ---
 id: DEP-AD-001
 status: accepted
-covers: [DEP-1.2, DEP-3.2, DEP-18.1, DEP-18.2, DEP-BR-012, DEP-BR-053, DEP-BR-056, DEP-BR-057, DEP-BR-116, DEP-UF-01, DEP-UF-02, DEP-UF-03, DEP-UF-04, DEP-UF-05, DEP-UF-06, DEP-UF-07, DEP-UF-08, DEP-UF-09, DEP-UF-10, DEP-UF-11, DEP-UF-12]
+covers: [DEP-1.2, DEP-3.2, DEP-16.1, DEP-18.1, DEP-18.2, DEP-BR-012, DEP-BR-053, DEP-BR-056, DEP-BR-057, DEP-BR-116, DEP-UF-01, DEP-UF-02, DEP-UF-03, DEP-UF-04, DEP-UF-05, DEP-UF-06, DEP-UF-07, DEP-UF-08, DEP-UF-09, DEP-UF-10, DEP-UF-11, DEP-UF-12]
 targets: [depreciation-service, depreciation-app]
 reuses: [service-template, app-template, design-system]
-standards: [TEC-003, TEC-006, TEC-007, TEC-009, INT-002, INT-016, COD-002, FCO-002, FCO-003, FCO-010, FCO-015, FDS-001]
+standards: [TEC-003, TEC-006, TEC-007, TEC-008, TEC-009, INT-002, INT-016, COD-002, FCO-002, FCO-003, FCO-010, FCO-015, FDS-001, SEC-013]
 deviates-from: []
 ---
 
@@ -79,6 +79,12 @@ this Run, so the dependencies have no cycle.
   DEP-AD-008 isolates the load inside the service instead. Rejected.
 - **No application: screens in an existing finance portal.** The Catalog offers no portal, and
   the Standards expect a frontend Target built from `app-template`. Rejected.
+- **An audit record for each change of the low-value threshold.** The audit record of the
+  Contract names one legal entity, and `listAuditRecords` reads the trail one legal entity at a
+  time (DEP-BR-002). A threshold valid for every legal entity would need a new object type and
+  a record with no legal entity, which changes the Contract. A migration also runs with no
+  token, so the record would hold no more than the threshold's own row: who set it, when, and
+  the value. Not chosen; Q1 asks the reviewers.
 
 ## Consequences
 
@@ -88,8 +94,19 @@ this Run, so the dependencies have no cycle.
 - Every user function of DEP-3.3 is an operation of the Contract of `depreciation-service`, and
   `depreciation-app` holds no business rule. The amounts it shows are the ones the service
   returns (FCO-015).
-- The service holds the low-value threshold of DEP-16.1 in its own schema, with a valid-from
-  date. The threshold is set by a schema migration reviewed in a pull request (the operating
-  team's four-eyes procedure of the epic DEP-E02), and that migration writes the audit record.
+- The service holds the low-value threshold of DEP-16.1 in its own schema. It is a system
+  parameter valid for every legal entity, with one row per value and its valid-from date. Each
+  value is set by a schema migration (TEC-008), reviewed and approved in a pull request: that
+  review is the operating team's four-eyes procedure of the epic DEP-E02. The migration writes
+  no audit record of DEP-AD-007. Such a record belongs to one legal entity and to one object type
+  of the Contract, and the threshold has neither. The threshold's own rows are its record
+  (SEC-013):
+  - each row holds the value, the valid-from date, who set it and when, in UTC;
+  - rows are only added: a new value is a new row with a later valid-from date, and the
+    service's database user has no update or delete right on them, as for the audit table;
+  - the value before a change is the row it follows, and the deletion job of DEP-AD-011 never
+    deletes these rows.
+
+  > **Assumption Q1.** These rows meet SEC-013 for the threshold, a parameter that no user function changes and that DEP-BR-118 does not list among the objects of the audit trail. The auditor reads its history in the schema and in the reviewed migrations, not through `listAuditRecords`. A reviewer may prefer an audit record of a new object type `SYSTEM_PARAMETER` with no legal entity, shown by `listAuditRecords`; that changes the Contract, through its own Amendment.
 - The repository manifest lists the two Targets, with the scaffolders `service-template` and
   `app-template`.

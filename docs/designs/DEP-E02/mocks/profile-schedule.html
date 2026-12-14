@@ -1,0 +1,239 @@
+<!doctype html>
+<!-- Mock of the screen profile-schedule of DEP-E02: ds- tags with their inputs and plain HTML for text.
+     The static kit draws it; the adapter renders each declared state to an image.
+     One page layout per profile shown: FA-00020417 (straight-line), FA-00050302 (declining balance),
+     FA-00140001 (low-value), FA-00090001 (pending) and the two refusals. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Schedule (mock)</title>
+    <meta name="application-title" content="Depreciation" />
+    <meta name="mock-states" content="ready year-expanded loading load-error db-switched low-value no-periods not-found forbidden" />
+  </head>
+  <body>
+    <!-- FA-00020417: straight-line, DEP-EX-02 -->
+    <ds-page-layout pageTitle="Schedule of FA-00020417" breadcrumbs="Depreciation › Profiles › FA-00020417 › Schedule" backLink="/profiles/FA-00020417" data-when="ready year-expanded loading load-error">
+      <div slot="message">
+        <p role="status" data-when="ready year-expanded">Schedule of FA-00020417: 8 fiscal years up to the planned end period 2032-P06. No run is posted yet, so every period is projected.</p>
+      </div>
+
+      <div slot="content">
+        <section data-when="ready year-expanded loading load-error">
+          <h2>Profile</h2>
+          <dl>
+            <dt>State</dt>
+            <dd><ds-status-badge kind="success" label="Active"></ds-status-badge></dd>
+            <dt>Asset</dt>
+            <dd>FA-00020417, Milling machine M-200, category MACH, LE01</dd>
+            <dt>Method and useful life</dt>
+            <dd>SL, 7 years</dd>
+            <dt>Residual value and depreciable base</dt>
+            <dd>500.00 EUR and 9,500.00 EUR</dd>
+            <dt>In-service period</dt>
+            <dd>2025-P08</dd>
+            <dt>Planned end period</dt>
+            <dd>2032-P06</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Fiscal years</h2>
+          <p data-when="ready year-expanded">Amounts are in EUR. The year amount is calculated for the segment of the year; the depreciation in the year is the sum of its rounded period amounts. Select a fiscal year to see its periods.</p>
+          <ds-table caption="Schedule of FA-00020417 by fiscal year" data-when="ready year-expanded">
+            <table>
+              <thead>
+                <tr><th>Fiscal year</th><th>Periods</th><th>Method applied</th><th data-type="amount">R at start</th><th data-type="number">m</th><th data-type="number">M</th><th data-type="amount">Year amount</th><th data-type="amount">Period amount</th><th data-type="amount">Depreciation in the year</th><th data-type="amount">Accumulated</th><th data-type="amount">NBV at year end</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-type="link">2025</td><td>P08 to P12</td><td>Straight-line</td><td data-type="amount">9,500.00</td><td data-type="number">5</td><td data-type="number">83</td><td data-type="amount">678.57</td><td data-type="amount">135.71</td><td data-type="amount">678.55</td><td data-type="amount">678.55</td><td data-type="amount">9,321.45</td></tr>
+                <tr><td data-type="link">2026</td><td>P01 to P12</td><td>Straight-line</td><td data-type="amount">8,821.45</td><td data-type="number">12</td><td data-type="number">78</td><td data-type="amount">1,357.15</td><td data-type="amount">113.10</td><td data-type="amount">1,357.20</td><td data-type="amount">2,035.75</td><td data-type="amount">7,964.25</td></tr>
+                <tr><td data-type="link">2027</td><td>P01 to P12</td><td>Straight-line</td><td data-type="amount">7,464.25</td><td data-type="number">12</td><td data-type="number">66</td><td data-type="amount">1,357.14</td><td data-type="amount">113.10</td><td data-type="amount">1,357.20</td><td data-type="amount">3,392.95</td><td data-type="amount">6,607.05</td></tr>
+                <tr><td data-type="link">2028</td><td>P01 to P12</td><td>Straight-line</td><td data-type="amount">6,107.05</td><td data-type="number">12</td><td data-type="number">54</td><td data-type="amount">1,357.12</td><td data-type="amount">113.09</td><td data-type="amount">1,357.08</td><td data-type="amount">4,750.03</td><td data-type="amount">5,249.97</td></tr>
+                <tr><td data-type="link">2029</td><td>P01 to P12</td><td>Straight-line</td><td data-type="amount">4,749.97</td><td data-type="number">12</td><td data-type="number">42</td><td data-type="amount">1,357.13</td><td data-type="amount">113.09</td><td data-type="amount">1,357.08</td><td data-type="amount">6,107.11</td><td data-type="amount">3,892.89</td></tr>
+                <tr><td data-type="link">2030</td><td>P01 to P12</td><td>Straight-line</td><td data-type="amount">3,392.89</td><td data-type="number">12</td><td data-type="number">30</td><td data-type="amount">1,357.16</td><td data-type="amount">113.10</td><td data-type="amount">1,357.20</td><td data-type="amount">7,464.31</td><td data-type="amount">2,535.69</td></tr>
+                <tr><td data-type="link">2031</td><td>P01 to P12</td><td>Straight-line</td><td data-type="amount">2,035.69</td><td data-type="number">12</td><td data-type="number">18</td><td data-type="amount">1,357.13</td><td data-type="amount">113.09</td><td data-type="amount">1,357.08</td><td data-type="amount">8,821.39</td><td data-type="amount">1,178.61</td></tr>
+                <tr><td data-type="link">2032</td><td>P01 to P06</td><td>Straight-line</td><td data-type="amount">678.61</td><td data-type="number">6</td><td data-type="number">6</td><td data-type="amount">678.61</td><td data-type="amount">113.10</td><td data-type="amount">678.61</td><td data-type="amount">9,500.00</td><td data-type="amount">500.00</td></tr>
+              </tbody>
+            </table>
+          </ds-table>
+          <ds-table caption="Schedule of FA-00020417 by fiscal year" loading data-when="loading">
+            <table>
+              <thead>
+                <tr><th>Fiscal year</th><th>Periods</th><th>Method applied</th><th data-type="amount">R at start</th><th data-type="number">m</th><th data-type="number">M</th><th data-type="amount">Year amount</th><th data-type="amount">Period amount</th><th data-type="amount">Depreciation in the year</th><th data-type="amount">Accumulated</th><th data-type="amount">NBV at year end</th></tr>
+              </thead>
+            </table>
+          </ds-table>
+          <ds-table caption="Schedule of FA-00020417 by fiscal year" error="The schedule could not be loaded" data-when="load-error"></ds-table>
+        </section>
+
+        <section data-when="year-expanded">
+          <h2>Periods of fiscal year 2025</h2>
+          <ds-table caption="Periods of fiscal year 2025 of FA-00020417">
+            <table>
+              <thead>
+                <tr><th>Period</th><th data-type="amount">Amount</th><th data-type="amount">Accumulated</th><th data-type="amount">NBV</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2025-P08</td><td data-type="amount">135.71</td><td data-type="amount">135.71</td><td data-type="amount">9,864.29</td><td><ds-status-badge size="small" kind="neutral" label="Projected"></ds-status-badge></td></tr>
+                <tr><td>2025-P09</td><td data-type="amount">135.71</td><td data-type="amount">271.42</td><td data-type="amount">9,728.58</td><td><ds-status-badge size="small" kind="neutral" label="Projected"></ds-status-badge></td></tr>
+                <tr><td>2025-P10</td><td data-type="amount">135.71</td><td data-type="amount">407.13</td><td data-type="amount">9,592.87</td><td><ds-status-badge size="small" kind="neutral" label="Projected"></ds-status-badge></td></tr>
+                <tr><td>2025-P11</td><td data-type="amount">135.71</td><td data-type="amount">542.84</td><td data-type="amount">9,457.16</td><td><ds-status-badge size="small" kind="neutral" label="Projected"></ds-status-badge></td></tr>
+                <tr><td>2025-P12</td><td data-type="amount">135.71</td><td data-type="amount">678.55</td><td data-type="amount">9,321.45</td><td><ds-status-badge size="small" kind="neutral" label="Projected"></ds-status-badge></td></tr>
+              </tbody>
+            </table>
+          </ds-table>
+        </section>
+      </div>
+    </ds-page-layout>
+
+    <!-- FA-00050302: declining balance with the switch to straight-line, DEP-EX-03 -->
+    <ds-page-layout pageTitle="Schedule of FA-00050302" breadcrumbs="Depreciation › Profiles › FA-00050302 › Schedule" backLink="/profiles/FA-00050302" data-when="db-switched">
+      <div slot="message">
+        <p role="status">Schedule of FA-00050302: 6 fiscal years up to the planned end period 2030-P06. The profile switched to straight-line in fiscal year 2029.</p>
+      </div>
+
+      <div slot="content">
+        <section>
+          <h2>Profile</h2>
+          <dl>
+            <dt>State</dt>
+            <dd><ds-status-badge kind="success" label="Active"></ds-status-badge></dd>
+            <dt>Asset</dt>
+            <dd>FA-00050302, Delivery van V-12, category VEHI, LE01</dd>
+            <dt>Method and useful life</dt>
+            <dd>DB at 40 %, 5 years; switched to straight-line in 2029</dd>
+            <dt>Residual value and depreciable base</dt>
+            <dd>1,250.00 EUR and 23,750.00 EUR</dd>
+            <dt>In-service period</dt>
+            <dd>2025-P04</dd>
+            <dt>Planned end period</dt>
+            <dd>2030-P06</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Fiscal years</h2>
+          <p>Amounts are in EUR. DB amount and SL amount are the two year amounts compared for the segment, rounded to two decimals; the comparison is made before rounding.</p>
+          <ds-table caption="Schedule of FA-00050302 by fiscal year">
+            <table>
+              <thead>
+                <tr><th>Fiscal year</th><th>Periods</th><th>Method applied</th><th>Switch</th><th data-type="amount">DB amount</th><th data-type="amount">SL amount</th><th data-type="amount">R at start</th><th data-type="number">m</th><th data-type="number">M</th><th data-type="amount">Year amount</th><th data-type="amount">Period amount</th><th data-type="amount">Depreciation in the year</th><th data-type="amount">Accumulated</th><th data-type="amount">NBV at year end</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-type="link">2025</td><td>P04 to P12</td><td>Declining balance</td><td>–</td><td data-type="amount">4,750.00</td><td data-type="amount">2,375.00</td><td data-type="amount">23,750.00</td><td data-type="number">9</td><td data-type="number">63</td><td data-type="amount">4,750.00</td><td data-type="amount">527.78</td><td data-type="amount">4,750.02</td><td data-type="amount">4,750.02</td><td data-type="amount">20,249.98</td></tr>
+                <tr><td data-type="link">2026</td><td>P01 to P12</td><td>Declining balance</td><td>–</td><td data-type="amount">7,599.99</td><td data-type="amount">4,222.22</td><td data-type="amount">18,999.98</td><td data-type="number">12</td><td data-type="number">54</td><td data-type="amount">7,599.99</td><td data-type="amount">633.33</td><td data-type="amount">7,599.96</td><td data-type="amount">12,349.98</td><td data-type="amount">12,650.02</td></tr>
+                <tr><td data-type="link">2027</td><td>P01 to P12</td><td>Declining balance</td><td>–</td><td data-type="amount">4,560.01</td><td data-type="amount">3,257.15</td><td data-type="amount">11,400.02</td><td data-type="number">12</td><td data-type="number">42</td><td data-type="amount">4,560.01</td><td data-type="amount">380.00</td><td data-type="amount">4,560.00</td><td data-type="amount">16,909.98</td><td data-type="amount">8,090.02</td></tr>
+                <tr><td data-type="link">2028</td><td>P01 to P12</td><td>Declining balance</td><td>–</td><td data-type="amount">2,736.01</td><td data-type="amount">2,736.01</td><td data-type="amount">6,840.02</td><td data-type="number">12</td><td data-type="number">30</td><td data-type="amount">2,736.01</td><td data-type="amount">228.00</td><td data-type="amount">2,736.00</td><td data-type="amount">19,645.98</td><td data-type="amount">5,354.02</td></tr>
+                <tr><td data-type="link">2029</td><td>P01 to P12</td><td>Straight-line after switch</td><td><ds-status-badge size="small" kind="in-progress" label="Year of switch"></ds-status-badge></td><td data-type="amount">1,641.61</td><td data-type="amount">2,736.01</td><td data-type="amount">4,104.02</td><td data-type="number">12</td><td data-type="number">18</td><td data-type="amount">2,736.01</td><td data-type="amount">228.00</td><td data-type="amount">2,736.00</td><td data-type="amount">22,381.98</td><td data-type="amount">2,618.02</td></tr>
+                <tr><td data-type="link">2030</td><td>P01 to P06</td><td>Straight-line after switch</td><td>–</td><td data-type="amount">273.60</td><td data-type="amount">1,368.02</td><td data-type="amount">1,368.02</td><td data-type="number">6</td><td data-type="number">6</td><td data-type="amount">1,368.02</td><td data-type="amount">228.00</td><td data-type="amount">1,368.02</td><td data-type="amount">23,750.00</td><td data-type="amount">1,250.00</td></tr>
+              </tbody>
+            </table>
+          </ds-table>
+        </section>
+      </div>
+    </ds-page-layout>
+
+    <!-- FA-00140001: low-value, DEP-EX-14 -->
+    <ds-page-layout pageTitle="Schedule of FA-00140001" breadcrumbs="Depreciation › Profiles › FA-00140001 › Schedule" backLink="/profiles/FA-00140001" data-when="low-value">
+      <div slot="message">
+        <p role="status">Schedule of FA-00140001: one period, 2026-P05. Low-value treatment applies.</p>
+      </div>
+
+      <div slot="content">
+        <section>
+          <h2>Profile</h2>
+          <dl>
+            <dt>State</dt>
+            <dd><ds-status-badge kind="success" label="Active"></ds-status-badge></dd>
+            <dt>Asset</dt>
+            <dd>FA-00140001, Office desk, workstation 14, category OFFC, LE01</dd>
+            <dt>Method and useful life</dt>
+            <dd>SL, 5 years; low-value treatment Yes</dd>
+            <dt>Residual value and depreciable base</dt>
+            <dd>0.00 EUR and 480.00 EUR</dd>
+            <dt>In-service period</dt>
+            <dd>2026-P05</dd>
+            <dt>Planned end period</dt>
+            <dd>2026-P05</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Fiscal years</h2>
+          <p>Low-value treatment: the whole cost is depreciated in the period of entry into service. The half-year convention and the useful life do not apply. Amounts are in EUR.</p>
+          <ds-table caption="Schedule of FA-00140001 by fiscal year">
+            <table>
+              <thead>
+                <tr><th>Fiscal year</th><th>Periods</th><th>Method applied</th><th data-type="amount">R at start</th><th data-type="number">m</th><th data-type="number">M</th><th data-type="amount">Year amount</th><th data-type="amount">Period amount</th><th data-type="amount">Depreciation in the year</th><th data-type="amount">Accumulated</th><th data-type="amount">NBV at year end</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-type="link">2026</td><td>P05</td><td>Low value</td><td data-type="amount">480.00</td><td data-type="number">1</td><td data-type="number">1</td><td data-type="amount">480.00</td><td data-type="amount">480.00</td><td data-type="amount">480.00</td><td data-type="amount">480.00</td><td data-type="amount">0.00</td></tr>
+              </tbody>
+            </table>
+          </ds-table>
+        </section>
+      </div>
+    </ds-page-layout>
+
+    <!-- FA-00090001: pending, no periods -->
+    <ds-page-layout pageTitle="Schedule of FA-00090001" breadcrumbs="Depreciation › Profiles › FA-00090001 › Schedule" backLink="/profiles/FA-00090001" data-when="no-periods">
+      <div slot="message">
+        <p role="status">FA-00090001 has no periods: a pending profile is not depreciated.</p>
+      </div>
+
+      <div slot="content">
+        <section>
+          <h2>Profile</h2>
+          <dl>
+            <dt>State</dt>
+            <dd><ds-status-badge kind="warning" label="Pending"></ds-status-badge></dd>
+            <dt>Asset</dt>
+            <dd>FA-00090001, Office furniture set, floor 3, category FURN, LE01</dd>
+            <dt>Method and useful life</dt>
+            <dd>–</dd>
+            <dt>In-service period</dt>
+            <dd>2025-P06</dd>
+            <dt>Planned end period</dt>
+            <dd>–</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Fiscal years</h2>
+          <ds-table caption="Schedule of FA-00090001 by fiscal year" emptyMessage="This profile has no periods. Resolve it on its profile page to have it scheduled.">
+            <table>
+              <thead>
+                <tr><th>Fiscal year</th><th>Periods</th><th>Method applied</th><th data-type="amount">Year amount</th><th data-type="amount">Depreciation in the year</th><th data-type="amount">Accumulated</th><th data-type="amount">NBV at year end</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </ds-table>
+        </section>
+      </div>
+    </ds-page-layout>
+
+    <ds-page-layout pageTitle="Schedule of FA-00019999" breadcrumbs="Depreciation › Profiles › FA-00019999 › Schedule" backLink="/profiles" data-when="not-found">
+      <div slot="message">
+        <p role="alert">Profile FA-00019999 was not found. Check the asset identifier or go back to the profile list.</p>
+      </div>
+      <div slot="content">
+        <section>
+          <h2>Fiscal years</h2>
+          <p>No profile has this asset identifier in the legal entities you may see.</p>
+        </section>
+      </div>
+    </ds-page-layout>
+
+    <ds-page-layout pageTitle="Schedule of FA-00300001" breadcrumbs="Depreciation › Profiles › FA-00300001 › Schedule" backLink="/profiles" data-when="forbidden">
+      <div slot="message">
+        <p role="alert">The schedule of FA-00300001 cannot be shown: the profile belongs to LE02, and you are not authorised for this legal entity.</p>
+      </div>
+      <div slot="content">
+        <section>
+          <h2>Fiscal years</h2>
+          <p>Go back to the profile list and choose one of your legal entities.</p>
+        </section>
+      </div>
+    </ds-page-layout>
+  </body>
+</html>

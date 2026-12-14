@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Mock of the screen profile-list of DEP-E02: ds- tags with their inputs and plain HTML for text.
+     The static kit draws it; the adapter renders each declared state to an image. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Depreciation profiles (mock)</title>
+    <meta name="application-title" content="Depreciation" />
+    <meta name="mock-states" content="ready loading load-error empty pending-only read-only exceptions-error forbidden" />
+  </head>
+  <body>
+    <ds-page-layout pageTitle="Depreciation profiles" breadcrumbs="Depreciation › Profiles">
+      <div slot="filters">
+        <ds-form-field label="Legal entity" type="select" required options="LE01, LE03" data-when="ready loading load-error empty pending-only read-only exceptions-error">LE01</ds-form-field>
+        <ds-form-field label="Legal entity" type="select" required options="LE01, LE03" data-when="forbidden">LE02</ds-form-field>
+        <ds-form-field label="Asset identifier" type="text" hint="Whole or leading part, such as FA-0001." data-when="ready loading load-error pending-only read-only exceptions-error forbidden"></ds-form-field>
+        <ds-form-field label="Asset identifier" type="text" hint="Whole or leading part, such as FA-0001." data-when="empty">FA-0099</ds-form-field>
+        <ds-form-field label="Category" type="text" hint="Category code, such as MACH." data-when="ready loading load-error empty pending-only read-only exceptions-error forbidden"></ds-form-field>
+        <ds-form-field label="Cost centre" type="text" data-when="ready loading load-error empty pending-only read-only exceptions-error forbidden"></ds-form-field>
+        <ds-form-field label="State" type="select" options="All states, Pending, Active, Suspended, Held, Fully depreciated, Not depreciated, Closed" data-when="ready loading load-error empty read-only exceptions-error forbidden">All states</ds-form-field>
+        <ds-form-field label="State" type="select" options="All states, Pending, Active, Suspended, Held, Fully depreciated, Not depreciated, Closed" data-when="pending-only">Pending</ds-form-field>
+        <ds-form-field label="Method" type="select" options="All methods, SL, DB, NONE" data-when="ready loading load-error empty pending-only read-only exceptions-error forbidden">All methods</ds-form-field>
+        <ds-form-field label="In-service period" type="text" hint="Written like 2026-P05." data-when="ready loading load-error empty pending-only read-only exceptions-error forbidden"></ds-form-field>
+        <ds-button variant="secondary">Apply filters</ds-button>
+        <ds-button variant="secondary" data-when="empty">Clear filters</ds-button>
+      </div>
+
+      <div slot="message">
+        <p role="status" data-when="ready read-only exceptions-error">Showing 7 of 94,812 profiles of LE01.</p>
+        <p role="status" data-when="pending-only">2 pending profiles of LE01. Open one to see why it is pending and to resolve it.</p>
+        <p role="alert" data-when="forbidden">Profiles of LE02 cannot be shown: you are not authorised for this legal entity.</p>
+      </div>
+
+      <div slot="content">
+        <section>
+          <h2>Profiles of LE01</h2>
+          <p data-when="ready loading load-error empty pending-only read-only exceptions-error">Amounts are in EUR. The accumulated depreciation and the NBV count posted runs only. Select an asset to open its profile.</p>
+
+          <ds-table caption="Depreciation profiles of LE01" pageSize="50" totalItems="94812" data-when="ready read-only exceptions-error">
+            <table>
+              <thead>
+                <tr><th aria-sort="ascending">Asset</th><th>Description</th><th>Category</th><th>Cost centre</th><th>Method</th><th data-type="number">Life (years)</th><th>In service</th><th>Planned end</th><th data-type="amount">Cost</th><th data-type="amount">Accumulated depreciation</th><th data-type="amount">NBV</th><th>State</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-type="link">FA-00010231</td><td>Application server rack</td><td>ITHW</td><td>CC4711</td><td>SL</td><td data-type="number">5</td><td>2025-P03</td><td>2030-P06</td><td data-type="amount">12,000.00</td><td data-type="amount">0.00</td><td data-type="amount">12,000.00</td><td><ds-status-badge size="small" kind="success" label="Active"></ds-status-badge></td></tr>
+                <tr><td data-type="link">FA-00020417</td><td>Milling machine M-200</td><td>MACH</td><td>CC2210</td><td>SL</td><td data-type="number">7</td><td>2025-P08</td><td>2032-P06</td><td data-type="amount">10,000.00</td><td data-type="amount">0.00</td><td data-type="amount">10,000.00</td><td><ds-status-badge size="small" kind="success" label="Active"></ds-status-badge></td></tr>
+                <tr><td data-type="link">FA-00050302</td><td>Delivery van V-12</td><td>VEHI</td><td>CC5100</td><td>DB</td><td data-type="number">5</td><td>2025-P04</td><td>2030-P06</td><td data-type="amount">25,000.00</td><td data-type="amount">0.00</td><td data-type="amount">25,000.00</td><td><ds-status-badge size="small" kind="success" label="Active"></ds-status-badge></td></tr>
+                <tr><td data-type="link">FA-00060001</td><td>Plot 14, north yard</td><td>LAND</td><td>CC1000</td><td>NONE</td><td data-type="number">–</td><td>2024-P01</td><td>–</td><td data-type="amount">400,000.00</td><td data-type="amount">0.00</td><td data-type="amount">400,000.00</td><td><ds-status-badge size="small" kind="neutral" label="Not depreciated"></ds-status-badge></td></tr>
+                <tr><td data-type="link">FA-00090001</td><td>Office furniture set, floor 3</td><td>FURN</td><td>CC3300</td><td>–</td><td data-type="number">–</td><td>2025-P06</td><td>–</td><td data-type="amount">9,600.00</td><td data-type="amount">0.00</td><td data-type="amount">9,600.00</td><td><ds-status-badge size="small" kind="warning" label="Pending"></ds-status-badge></td></tr>
+                <tr><td data-type="link">FA-00140001</td><td>Office desk, workstation 14</td><td>OFFC</td><td>CC1100</td><td>SL</td><td data-type="number">5</td><td>2026-P05</td><td>2026-P05</td><td data-type="amount">480.00</td><td data-type="amount">0.00</td><td data-type="amount">480.00</td><td><ds-status-badge size="small" kind="success" label="Active"></ds-status-badge></td></tr>
+                <tr><td data-type="link">FA-00150001</td><td>Pallet scanner</td><td>MACH</td><td>CC2210</td><td>–</td><td data-type="number">–</td><td>2026-P09</td><td>–</td><td data-type="amount">0.00</td><td data-type="amount">0.00</td><td data-type="amount">0.00</td><td><ds-status-badge size="small" kind="neutral" label="Fully depreciated"></ds-status-badge></td></tr>
+              </tbody>
+            </table>
+          </ds-table>
+          <ds-table caption="Depreciation profiles of LE01" pageSize="50" totalItems="2" data-when="pending-only">
+            <table>
+              <thead>
+                <tr><th aria-sort="ascending">Asset</th><th>Description</th><th>Category</th><th>Cost centre</th><th>Method</th><th data-type="number">Life (years)</th><th>In service</th><th>Planned end</th><th data-type="amount">Cost</th><th data-type="amount">Accumulated depreciation</th><th data-type="amount">NBV</th><th>State</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-type="link">FA-00090001</td><td>Office furniture set, floor 3</td><td>FURN</td><td>CC3300</td><td>–</td><td data-type="number">–</td><td>2025-P06</td><td>–</td><td data-type="amount">9,600.00</td><td data-type="amount">0.00</td><td data-type="amount">9,600.00</td><td><ds-status-badge size="small" kind="warning" label="Pending"></ds-status-badge></td></tr>
+                <tr><td data-type="link">FA-00110004</td><td>Reception counter</td><td>OFFC</td><td>CC1100</td><td>SL</td><td data-type="number">8</td><td>2026-P03</td><td>2034-P06</td><td data-type="amount">7,250.00</td><td data-type="amount">0.00</td><td data-type="amount">7,250.00</td><td><ds-status-badge size="small" kind="warning" label="Pending"></ds-status-badge></td></tr>
+              </tbody>
+            </table>
+          </ds-table>
+          <ds-table caption="Depreciation profiles of LE01" loading data-when="loading">
+            <table>
+              <thead>
+                <tr><th>Asset</th><th>Description</th><th>Category</th><th>Cost centre</th><th>Method</th><th data-type="number">Life (years)</th><th>In service</th><th>Planned end</th><th data-type="amount">Cost</th><th data-type="amount">Accumulated depreciation</th><th data-type="amount">NBV</th><th>State</th></tr>
+              </thead>
+            </table>
+          </ds-table>
+          <ds-table caption="Depreciation profiles of LE01" error="The profiles could not be loaded" data-when="load-error"></ds-table>
+          <ds-table caption="Depreciation profiles of LE01" emptyMessage="No profile of LE01 has an asset identifier starting with FA-0099. Clear the filters to see every profile." data-when="empty">
+            <table>
+              <thead>
+                <tr><th>Asset</th><th>Description</th><th>Category</th><th>Cost centre</th><th>Method</th><th data-type="number">Life (years)</th><th>In service</th><th>Planned end</th><th data-type="amount">Cost</th><th data-type="amount">Accumulated depreciation</th><th data-type="amount">NBV</th><th>State</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </ds-table>
+          <p data-when="forbidden">No profile of LE02 is shown. Choose one of your legal entities and apply the filters again.</p>
+        </section>
+
+        <section data-when="ready loading load-error empty pending-only read-only exceptions-error">
+          <h2>Notice exceptions of LE01</h2>
+          <p data-when="ready loading load-error empty pending-only read-only exceptions-error">Notices of the Asset Register that were held or reported to you. Times are shown in your local time (UTC+02:00).</p>
+          <ds-table caption="Notice exceptions of LE01" data-when="ready empty pending-only read-only load-error">
+            <table>
+              <thead>
+                <tr><th>Asset</th><th>Notice</th><th>Reason</th><th>Received at</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-type="link">FA-00010231</td><td>Asset capitalised</td><td>Second capitalisation</td><td>10/03/2026 11:02</td><td><ds-status-badge size="small" kind="warning" label="Reported"></ds-status-badge></td></tr>
+                <tr><td data-type="link">FA-00160001</td><td>Asset capitalised</td><td>Period missing: no fiscal period contains 03/01/2027</td><td>28/12/2026 01:30</td><td><ds-status-badge size="small" kind="warning" label="Held"></ds-status-badge></td></tr>
+                <tr><td data-type="link">FA-00090001</td><td>Asset cost adjusted</td><td>Profile pending</td><td>14/09/2026 08:41</td><td><ds-status-badge size="small" kind="warning" label="Held"></ds-status-badge></td></tr>
+              </tbody>
+            </table>
+          </ds-table>
+          <ds-table caption="Notice exceptions of LE01" loading data-when="loading">
+            <table>
+              <thead>
+                <tr><th>Asset</th><th>Notice</th><th>Reason</th><th>Received at</th><th>Status</th></tr>
+              </thead>
+            </table>
+          </ds-table>
+          <ds-table caption="Notice exceptions of LE01" error="The notice exceptions could not be loaded" data-when="exceptions-error"></ds-table>
+        </section>
+      </div>
+    </ds-page-layout>
+  </body>
+</html>

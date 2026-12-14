@@ -1,0 +1,690 @@
+<!doctype html>
+<!-- Mock of the screen profile-detail of DEP-E02: ds- tags with their inputs and plain HTML for text.
+     The static kit draws it; the adapter renders each declared state to an image.
+     One page layout per profile shown: FA-00020417 (active, straight-line), FA-00090001 (pending),
+     FA-00140001 (low-value), FA-00050302 (declining balance, switched), and the two refusals. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Profile (mock)</title>
+    <meta name="application-title" content="Depreciation" />
+    <meta name="mock-states" content="ready amend-form amend-invalid amend-residual-refused amend-incomplete amend-refused-posted amend-refused-closed amend-refused-locked amended first-posted read-only loading load-error pending resolve-form resolve-comment-missing resolve-parameters-missing resolve-mapping-missing resolved resolve-not-pending low-value amend-low-value confirm-remove-low-value low-value-removed switched not-found forbidden" />
+  </head>
+  <body>
+    <!-- FA-00020417: active straight-line profile, amendable until its first depreciation -->
+    <ds-page-layout pageTitle="FA-00020417" breadcrumbs="Depreciation › Profiles › FA-00020417" backLink="/profiles" data-when="ready amend-form amend-invalid amend-residual-refused amend-incomplete amend-refused-posted amend-refused-closed amend-refused-locked amended first-posted read-only loading load-error">
+      <div slot="actions">
+        <ds-button variant="secondary">View schedule</ds-button>
+        <ds-button variant="primary" data-when="ready amend-form amend-invalid amend-residual-refused amend-incomplete amend-refused-posted amend-refused-closed amend-refused-locked amended">Amend profile</ds-button>
+      </div>
+
+      <div slot="message">
+        <p role="status" data-when="amended">Profile FA-00020417 amended: useful life 5 years, planned end period 2030-P06. The schedule follows the new values.</p>
+        <p role="alert" data-when="amend-refused-posted">Amendment refused: the first depreciation of FA-00020417 is posted. Change its values by a change in estimate.</p>
+        <p role="alert" data-when="amend-refused-closed">Amendment refused: FA-00020417 is closed and accepts no further change.</p>
+        <p role="alert" data-when="amend-refused-locked">Amendment refused: FA-00020417 is locked by a released run of LE01 until that run is posted.</p>
+        <p role="status" data-when="first-posted">The first depreciation of this profile is posted. Its values can no longer be amended.</p>
+        <p role="status" data-when="read-only">You have read access to this profile. Amending needs the accountant or supervisor role.</p>
+      </div>
+
+      <div slot="content">
+        <section data-when="loading">
+          <h2>Profile</h2>
+          <ds-table caption="Profile FA-00020417" loading>
+            <table>
+              <thead>
+                <tr><th>Field</th><th>Value</th></tr>
+              </thead>
+            </table>
+          </ds-table>
+        </section>
+        <section data-when="load-error">
+          <h2>Profile</h2>
+          <ds-table caption="Profile FA-00020417" error="The profile could not be loaded"></ds-table>
+        </section>
+
+        <section data-when="ready amend-form amend-invalid amend-residual-refused amend-incomplete amend-refused-posted amend-refused-closed amend-refused-locked read-only amended first-posted">
+          <h2>Summary</h2>
+          <dl>
+            <dt>State</dt>
+            <dd><ds-status-badge kind="success" label="Active"></ds-status-badge></dd>
+            <dt>Legal entity</dt>
+            <dd>LE01</dd>
+          </dl>
+        </section>
+
+        <section data-when="ready amend-form amend-invalid amend-residual-refused amend-incomplete amend-refused-posted amend-refused-closed amend-refused-locked read-only amended first-posted">
+          <h2>Asset data from the Asset Register</h2>
+          <dl>
+            <dt>Description</dt>
+            <dd>Milling machine M-200</dd>
+            <dt>Category</dt>
+            <dd>MACH</dd>
+            <dt>Cost centre</dt>
+            <dd>CC2210</dd>
+            <dt>Location</dt>
+            <dd>Plant 2, hall B</dd>
+            <dt>Quantity</dt>
+            <dd>1</dd>
+            <dt>Cost</dt>
+            <dd>10,000.00 EUR</dd>
+            <dt>In-service date</dt>
+            <dd>20/08/2025</dd>
+          </dl>
+        </section>
+
+        <section data-when="ready amend-form amend-invalid amend-residual-refused amend-incomplete amend-refused-posted amend-refused-closed amend-refused-locked read-only first-posted">
+          <h2>Depreciation data</h2>
+          <dl>
+            <dt>Method</dt>
+            <dd>SL</dd>
+            <dt>Useful life</dt>
+            <dd>7 years</dd>
+            <dt>Declining-balance rate</dt>
+            <dd>–</dd>
+            <dt>Residual value</dt>
+            <dd>500.00 EUR (5 % of the cost, from the category parameters)</dd>
+            <dt>Depreciable base</dt>
+            <dd>9,500.00 EUR</dd>
+            <dt>Low-value treatment</dt>
+            <dd>No</dd>
+            <dt>In-service period</dt>
+            <dd>2025-P08</dd>
+            <dt>Planned end period</dt>
+            <dd>2032-P06</dd>
+          </dl>
+        </section>
+        <section data-when="amended">
+          <h2>Depreciation data</h2>
+          <dl>
+            <dt>Method</dt>
+            <dd>SL</dd>
+            <dt>Useful life</dt>
+            <dd>5 years</dd>
+            <dt>Declining-balance rate</dt>
+            <dd>–</dd>
+            <dt>Residual value</dt>
+            <dd>500.00 EUR (5 % of the cost, from the category parameters)</dd>
+            <dt>Depreciable base</dt>
+            <dd>9,500.00 EUR</dd>
+            <dt>Low-value treatment</dt>
+            <dd>No</dd>
+            <dt>In-service period</dt>
+            <dd>2025-P08</dd>
+            <dt>Planned end period</dt>
+            <dd>2030-P06</dd>
+          </dl>
+        </section>
+
+        <section data-when="ready amend-form amend-invalid amend-residual-refused amend-incomplete amend-refused-posted amend-refused-closed amend-refused-locked read-only">
+          <h2>Current values</h2>
+          <dl>
+            <dt>Accumulated depreciation</dt>
+            <dd>0.00 EUR</dd>
+            <dt>NBV</dt>
+            <dd>10,000.00 EUR</dd>
+            <dt>Remaining depreciable amount</dt>
+            <dd>9,500.00 EUR</dd>
+            <dt>Remaining periods</dt>
+            <dd>83</dd>
+            <dt>Depreciation of a run not yet posted</dt>
+            <dd>0.00 EUR</dd>
+          </dl>
+        </section>
+        <section data-when="first-posted">
+          <h2>Current values</h2>
+          <dl>
+            <dt>Accumulated depreciation</dt>
+            <dd>135.71 EUR</dd>
+            <dt>NBV</dt>
+            <dd>9,864.29 EUR</dd>
+            <dt>Remaining depreciable amount</dt>
+            <dd>9,364.29 EUR</dd>
+            <dt>Remaining periods</dt>
+            <dd>82</dd>
+            <dt>Depreciation of a run not yet posted</dt>
+            <dd>0.00 EUR</dd>
+          </dl>
+        </section>
+        <section data-when="amended">
+          <h2>Current values</h2>
+          <dl>
+            <dt>Accumulated depreciation</dt>
+            <dd>0.00 EUR</dd>
+            <dt>NBV</dt>
+            <dd>10,000.00 EUR</dd>
+            <dt>Remaining depreciable amount</dt>
+            <dd>9,500.00 EUR</dd>
+            <dt>Remaining periods</dt>
+            <dd>59</dd>
+            <dt>Depreciation of a run not yet posted</dt>
+            <dd>0.00 EUR</dd>
+          </dl>
+        </section>
+
+        <section data-when="ready amend-form amend-invalid amend-residual-refused amend-incomplete amend-refused-posted amend-refused-closed amend-refused-locked read-only amended first-posted">
+          <h2>Changes applied</h2>
+          <ds-table caption="Changes applied to FA-00020417" emptyMessage="No change has been applied to this profile." data-when="ready amend-form amend-invalid amend-residual-refused amend-incomplete amend-refused-posted amend-refused-closed amend-refused-locked read-only first-posted">
+            <table>
+              <thead>
+                <tr><th>Effective period</th><th>Change</th><th>Reason</th><th>Before</th><th>After</th><th>Recorded at</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </ds-table>
+          <ds-table caption="Changes applied to FA-00020417" data-when="amended">
+            <table>
+              <thead>
+                <tr><th>Effective period</th><th>Change</th><th>Reason</th><th>Before</th><th>After</th><th>Recorded at</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2025-P08</td><td>Amendment</td><td>Shorter life agreed with plant engineering.</td><td>Useful life 7; planned end period 2032-P06</td><td>Useful life 5; planned end period 2030-P06</td><td>14/12/2026 10:42</td></tr>
+              </tbody>
+            </table>
+          </ds-table>
+        </section>
+
+        <section data-when="ready amend-form amend-invalid amend-residual-refused amend-incomplete amend-refused-posted amend-refused-closed amend-refused-locked read-only amended first-posted">
+          <h2>Notices received</h2>
+          <p>Times are shown in your local time (UTC+02:00).</p>
+          <ds-table caption="Notices received for FA-00020417">
+            <table>
+              <thead>
+                <tr><th>Notice</th><th>Type</th><th data-type="date">Effective date</th><th>Received at</th><th>Outcome</th><th>Reason</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>9c1e4b7a</td><td>Asset capitalised</td><td data-type="date">20/08/2025</td><td>20/08/2025 10:15</td><td><ds-status-badge size="small" kind="success" label="Applied"></ds-status-badge></td><td>–</td></tr>
+              </tbody>
+            </table>
+          </ds-table>
+        </section>
+      </div>
+    </ds-page-layout>
+
+    <!-- FA-00090001: pending profile, resolved by an accountant or a supervisor -->
+    <ds-page-layout pageTitle="FA-00090001" breadcrumbs="Depreciation › Profiles › FA-00090001" backLink="/profiles" data-when="pending resolve-form resolve-comment-missing resolve-parameters-missing resolve-mapping-missing resolved resolve-not-pending">
+      <div slot="actions">
+        <ds-button variant="secondary">View schedule</ds-button>
+        <ds-button variant="secondary" data-when="pending resolve-form resolve-comment-missing resolve-parameters-missing resolve-mapping-missing">Amend profile</ds-button>
+        <ds-button variant="primary" data-when="pending resolve-form resolve-comment-missing resolve-parameters-missing resolve-mapping-missing">Resolve profile</ds-button>
+        <ds-button variant="primary" data-when="resolved resolve-not-pending">Amend profile</ds-button>
+      </div>
+
+      <div slot="message">
+        <p role="status" data-when="resolved">Profile FA-00090001 resolved: it is now Active, with the FURN parameters valid at 01/06/2025. Periods already passed are caught up in the next run.</p>
+        <p role="alert" data-when="resolve-parameters-missing">Resolution refused: no approved parameters of category FURN are valid at 01/06/2025. Approve a version of the FURN parameters first.</p>
+        <p role="alert" data-when="resolve-mapping-missing">Resolution refused: no approved account mapping of category FURN is valid at 2025-P06. Approve a version of the FURN mapping first.</p>
+        <p role="alert" data-when="resolve-not-pending">Resolution refused: FA-00090001 is not pending or held, it is Active. Reload the profile to see its current values.</p>
+      </div>
+
+      <div slot="content">
+        <section>
+          <h2>Summary</h2>
+          <dl>
+            <dt>State</dt>
+            <dd>
+              <ds-status-badge kind="warning" label="Pending" data-when="pending resolve-form resolve-comment-missing resolve-parameters-missing resolve-mapping-missing"></ds-status-badge>
+              <ds-status-badge kind="success" label="Active" data-when="resolved resolve-not-pending"></ds-status-badge>
+            </dd>
+            <dt>Legal entity</dt>
+            <dd>LE01</dd>
+            <dt data-when="pending resolve-form resolve-comment-missing resolve-parameters-missing resolve-mapping-missing">Why it is pending</dt>
+            <dd data-when="pending resolve-form resolve-comment-missing resolve-parameters-missing resolve-mapping-missing">No approved parameters of category FURN were valid at the in-service date 01/06/2025. The profile is not depreciated until it is resolved.</dd>
+          </dl>
+        </section>
+
+        <section data-when="pending resolve-form resolve-comment-missing resolve-parameters-missing resolve-mapping-missing">
+          <h2>Asset Register now and the profile's copy</h2>
+          <ds-table caption="Asset data in the Asset Register and in the profile of FA-00090001">
+            <table>
+              <thead>
+                <tr><th>Field</th><th>Asset Register now</th><th>Profile copy</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Description</td><td>Office furniture set, floor 3</td><td>Office furniture set, floor 3</td></tr>
+                <tr><td>Category</td><td>FURN</td><td>FURN</td></tr>
+                <tr><td>Cost centre</td><td>CC3310</td><td>CC3300</td></tr>
+                <tr><td>Location</td><td>HQ, floor 4</td><td>HQ, floor 3</td></tr>
+                <tr><td data-type="number">Quantity</td><td data-type="number">40</td><td data-type="number">40</td></tr>
+                <tr><td data-type="amount">Cost EUR</td><td data-type="amount">9,600.00</td><td data-type="amount">9,600.00</td></tr>
+                <tr><td data-type="date">In-service date</td><td data-type="date">01/06/2025</td><td data-type="date">01/06/2025</td></tr>
+              </tbody>
+            </table>
+          </ds-table>
+          <p>Depreciation only reads the Asset Register: resolving the profile sends nothing to it.</p>
+        </section>
+
+        <section data-when="resolved resolve-not-pending">
+          <h2>Asset data from the Asset Register</h2>
+          <dl>
+            <dt>Description</dt>
+            <dd>Office furniture set, floor 3</dd>
+            <dt>Category</dt>
+            <dd>FURN</dd>
+            <dt>Cost centre</dt>
+            <dd>CC3300</dd>
+            <dt>Location</dt>
+            <dd>HQ, floor 3</dd>
+            <dt>Quantity</dt>
+            <dd>40</dd>
+            <dt>Cost</dt>
+            <dd>9,600.00 EUR</dd>
+            <dt>In-service date</dt>
+            <dd>01/06/2025</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Depreciation data</h2>
+          <dl data-when="pending resolve-form resolve-comment-missing resolve-parameters-missing resolve-mapping-missing">
+            <dt>Method</dt>
+            <dd>–</dd>
+            <dt>Useful life</dt>
+            <dd>–</dd>
+            <dt>Residual value</dt>
+            <dd>–</dd>
+            <dt>Depreciable base</dt>
+            <dd>–</dd>
+            <dt>Low-value treatment</dt>
+            <dd>Decided at resolution</dd>
+            <dt>In-service period</dt>
+            <dd>2025-P06</dd>
+            <dt>Planned end period</dt>
+            <dd>–</dd>
+          </dl>
+          <dl data-when="resolved resolve-not-pending">
+            <dt>Method</dt>
+            <dd>SL</dd>
+            <dt>Useful life</dt>
+            <dd>8 years</dd>
+            <dt>Declining-balance rate</dt>
+            <dd>–</dd>
+            <dt>Residual value</dt>
+            <dd>0.00 EUR (0 % of the cost, from the category parameters)</dd>
+            <dt>Depreciable base</dt>
+            <dd>9,600.00 EUR</dd>
+            <dt>Low-value treatment</dt>
+            <dd>No</dd>
+            <dt>In-service period</dt>
+            <dd>2025-P06</dd>
+            <dt>Planned end period</dt>
+            <dd>2033-P06</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Current values</h2>
+          <dl>
+            <dt>Accumulated depreciation</dt>
+            <dd>0.00 EUR</dd>
+            <dt>NBV</dt>
+            <dd>9,600.00 EUR</dd>
+            <dt>Remaining depreciable amount</dt>
+            <dd data-when="pending resolve-form resolve-comment-missing resolve-parameters-missing resolve-mapping-missing">–</dd>
+            <dd data-when="resolved resolve-not-pending">9,600.00 EUR</dd>
+            <dt>Remaining periods</dt>
+            <dd data-when="pending resolve-form resolve-comment-missing resolve-parameters-missing resolve-mapping-missing">–</dd>
+            <dd data-when="resolved resolve-not-pending">97</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Changes applied</h2>
+          <ds-table caption="Changes applied to FA-00090001" emptyMessage="No change has been applied to this profile." data-when="pending resolve-form resolve-comment-missing resolve-parameters-missing resolve-mapping-missing">
+            <table>
+              <thead>
+                <tr><th>Effective period</th><th>Change</th><th>Reason</th><th>Before</th><th>After</th><th>Recorded at</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </ds-table>
+          <ds-table caption="Changes applied to FA-00090001" data-when="resolved resolve-not-pending">
+            <table>
+              <thead>
+                <tr><th>Effective period</th><th>Change</th><th>Reason</th><th>Before</th><th>After</th><th>Recorded at</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2025-P06</td><td>State change</td><td>FURN parameters and mapping approved; checked against the asset record.</td><td>Pending</td><td>Active; SL, 8 years, planned end period 2033-P06</td><td>14/12/2026 11:05</td></tr>
+              </tbody>
+            </table>
+          </ds-table>
+        </section>
+
+        <section>
+          <h2>Notices received</h2>
+          <p>Times are shown in your local time (UTC+02:00).</p>
+          <ds-table caption="Notices received for FA-00090001">
+            <table>
+              <thead>
+                <tr><th>Notice</th><th>Type</th><th data-type="date">Effective date</th><th>Received at</th><th>Outcome</th><th>Reason</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>41d8a02e</td><td>Asset capitalised</td><td data-type="date">01/06/2025</td><td>02/06/2025 09:45</td><td><ds-status-badge size="small" kind="success" label="Applied"></ds-status-badge></td><td>Profile created as pending</td></tr>
+                <tr data-when="pending resolve-form resolve-comment-missing resolve-parameters-missing resolve-mapping-missing"><td>b72f6c90</td><td>Asset cost adjusted</td><td data-type="date">12/09/2026</td><td>14/09/2026 10:41</td><td><ds-status-badge size="small" kind="warning" label="Held"></ds-status-badge></td><td>Profile pending</td></tr>
+                <tr data-when="resolved resolve-not-pending"><td>b72f6c90</td><td>Asset cost adjusted</td><td data-type="date">12/09/2026</td><td>14/09/2026 10:41</td><td><ds-status-badge size="small" kind="success" label="Applied"></ds-status-badge></td><td>Applied when the profile was resolved</td></tr>
+              </tbody>
+            </table>
+          </ds-table>
+        </section>
+      </div>
+    </ds-page-layout>
+
+    <!-- FA-00140001: low-value profile -->
+    <ds-page-layout pageTitle="FA-00140001" breadcrumbs="Depreciation › Profiles › FA-00140001" backLink="/profiles" data-when="low-value amend-low-value confirm-remove-low-value low-value-removed">
+      <div slot="actions">
+        <ds-button variant="secondary">View schedule</ds-button>
+        <ds-button variant="primary">Amend profile</ds-button>
+      </div>
+
+      <div slot="message">
+        <p role="status" data-when="low-value-removed">Low-value treatment removed from FA-00140001: planned end period 2031-P06, depreciation by the general rules.</p>
+      </div>
+
+      <div slot="content">
+        <section>
+          <h2>Summary</h2>
+          <dl>
+            <dt>State</dt>
+            <dd><ds-status-badge kind="success" label="Active"></ds-status-badge></dd>
+            <dt>Legal entity</dt>
+            <dd>LE01</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Asset data from the Asset Register</h2>
+          <dl>
+            <dt>Description</dt>
+            <dd>Office desk, workstation 14</dd>
+            <dt>Category</dt>
+            <dd>OFFC</dd>
+            <dt>Cost centre</dt>
+            <dd>CC1100</dd>
+            <dt>Location</dt>
+            <dd>HQ, floor 2</dd>
+            <dt>Quantity</dt>
+            <dd>1</dd>
+            <dt>Cost</dt>
+            <dd>480.00 EUR</dd>
+            <dt>In-service date</dt>
+            <dd>12/05/2026</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Depreciation data</h2>
+          <dl data-when="low-value amend-low-value confirm-remove-low-value">
+            <dt>Method</dt>
+            <dd>SL</dd>
+            <dt>Useful life</dt>
+            <dd>5 years</dd>
+            <dt>Declining-balance rate</dt>
+            <dd>–</dd>
+            <dt>Residual value</dt>
+            <dd>0.00 EUR</dd>
+            <dt>Depreciable base</dt>
+            <dd>480.00 EUR</dd>
+            <dt>Low-value treatment</dt>
+            <dd>Yes: the whole cost is depreciated in the period of entry into service (threshold 500.00 EUR)</dd>
+            <dt>In-service period</dt>
+            <dd>2026-P05</dd>
+            <dt>Planned end period</dt>
+            <dd>2026-P05</dd>
+          </dl>
+          <dl data-when="low-value-removed">
+            <dt>Method</dt>
+            <dd>SL</dd>
+            <dt>Useful life</dt>
+            <dd>5 years</dd>
+            <dt>Declining-balance rate</dt>
+            <dd>–</dd>
+            <dt>Residual value</dt>
+            <dd>0.00 EUR</dd>
+            <dt>Depreciable base</dt>
+            <dd>480.00 EUR</dd>
+            <dt>Low-value treatment</dt>
+            <dd>No</dd>
+            <dt>In-service period</dt>
+            <dd>2026-P05</dd>
+            <dt>Planned end period</dt>
+            <dd>2031-P06</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Current values</h2>
+          <dl>
+            <dt>Accumulated depreciation</dt>
+            <dd>0.00 EUR</dd>
+            <dt>NBV</dt>
+            <dd>480.00 EUR</dd>
+            <dt>Remaining depreciable amount</dt>
+            <dd>480.00 EUR</dd>
+            <dt>Remaining periods</dt>
+            <dd data-when="low-value amend-low-value confirm-remove-low-value">1</dd>
+            <dd data-when="low-value-removed">62</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Changes applied</h2>
+          <ds-table caption="Changes applied to FA-00140001" emptyMessage="No change has been applied to this profile." data-when="low-value amend-low-value confirm-remove-low-value">
+            <table>
+              <thead>
+                <tr><th>Effective period</th><th>Change</th><th>Reason</th><th>Before</th><th>After</th><th>Recorded at</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </ds-table>
+          <ds-table caption="Changes applied to FA-00140001" data-when="low-value-removed">
+            <table>
+              <thead>
+                <tr><th>Effective period</th><th>Change</th><th>Reason</th><th>Before</th><th>After</th><th>Recorded at</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2026-P05</td><td>Amendment</td><td>The desk is part of a furniture set depreciated over its useful life.</td><td>Low-value treatment Yes; planned end period 2026-P05</td><td>Low-value treatment No; planned end period 2031-P06</td><td>14/12/2026 11:20</td></tr>
+              </tbody>
+            </table>
+          </ds-table>
+        </section>
+
+        <section>
+          <h2>Notices received</h2>
+          <p>Times are shown in your local time (UTC+02:00).</p>
+          <ds-table caption="Notices received for FA-00140001">
+            <table>
+              <thead>
+                <tr><th>Notice</th><th>Type</th><th data-type="date">Effective date</th><th>Received at</th><th>Outcome</th><th>Reason</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>5e0a93d1</td><td>Asset capitalised</td><td data-type="date">12/05/2026</td><td>12/05/2026 14:30</td><td><ds-status-badge size="small" kind="success" label="Applied"></ds-status-badge></td><td>–</td></tr>
+              </tbody>
+            </table>
+          </ds-table>
+        </section>
+      </div>
+    </ds-page-layout>
+
+    <!-- FA-00050302: declining-balance profile that has switched to straight-line -->
+    <ds-page-layout pageTitle="FA-00050302" breadcrumbs="Depreciation › Profiles › FA-00050302" backLink="/profiles" data-when="switched">
+      <div slot="actions">
+        <ds-button variant="secondary">View schedule</ds-button>
+        <ds-button variant="primary">Amend profile</ds-button>
+      </div>
+
+      <div slot="content">
+        <section>
+          <h2>Summary</h2>
+          <dl>
+            <dt>State</dt>
+            <dd><ds-status-badge kind="success" label="Active"></ds-status-badge></dd>
+            <dt>Legal entity</dt>
+            <dd>LE01</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Asset data from the Asset Register</h2>
+          <dl>
+            <dt>Description</dt>
+            <dd>Delivery van V-12</dd>
+            <dt>Category</dt>
+            <dd>VEHI</dd>
+            <dt>Cost centre</dt>
+            <dd>CC5100</dd>
+            <dt>Location</dt>
+            <dd>Depot north</dd>
+            <dt>Quantity</dt>
+            <dd>1</dd>
+            <dt>Cost</dt>
+            <dd>25,000.00 EUR</dd>
+            <dt>In-service date</dt>
+            <dd>15/04/2025</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Depreciation data</h2>
+          <dl>
+            <dt>Method</dt>
+            <dd>DB</dd>
+            <dt>Useful life</dt>
+            <dd>5 years</dd>
+            <dt>Declining-balance rate</dt>
+            <dd>40 %</dd>
+            <dt>Switched to straight-line</dt>
+            <dd>Yes, in fiscal year 2029</dd>
+            <dt>Residual value</dt>
+            <dd>1,250.00 EUR (5 % of the cost, from the category parameters)</dd>
+            <dt>Depreciable base</dt>
+            <dd>23,750.00 EUR</dd>
+            <dt>Low-value treatment</dt>
+            <dd>No</dd>
+            <dt>In-service period</dt>
+            <dd>2025-P04</dd>
+            <dt>Planned end period</dt>
+            <dd>2030-P06</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Current values</h2>
+          <dl>
+            <dt>Accumulated depreciation</dt>
+            <dd>0.00 EUR</dd>
+            <dt>NBV</dt>
+            <dd>25,000.00 EUR</dd>
+            <dt>Remaining depreciable amount</dt>
+            <dd>23,750.00 EUR</dd>
+            <dt>Remaining periods</dt>
+            <dd>63</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h2>Changes applied</h2>
+          <ds-table caption="Changes applied to FA-00050302" emptyMessage="No change has been applied to this profile.">
+            <table>
+              <thead>
+                <tr><th>Effective period</th><th>Change</th><th>Reason</th><th>Before</th><th>After</th><th>Recorded at</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </ds-table>
+        </section>
+
+        <section>
+          <h2>Notices received</h2>
+          <p>Times are shown in your local time (UTC+02:00).</p>
+          <ds-table caption="Notices received for FA-00050302">
+            <table>
+              <thead>
+                <tr><th>Notice</th><th>Type</th><th data-type="date">Effective date</th><th>Received at</th><th>Outcome</th><th>Reason</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>c3a7e518</td><td>Asset capitalised</td><td data-type="date">15/04/2025</td><td>15/04/2025 08:20</td><td><ds-status-badge size="small" kind="success" label="Applied"></ds-status-badge></td><td>–</td></tr>
+              </tbody>
+            </table>
+          </ds-table>
+        </section>
+      </div>
+    </ds-page-layout>
+
+    <!-- A profile that does not exist -->
+    <ds-page-layout pageTitle="FA-00019999" breadcrumbs="Depreciation › Profiles › FA-00019999" backLink="/profiles" data-when="not-found">
+      <div slot="message">
+        <p role="alert">Profile FA-00019999 was not found. Check the asset identifier or go back to the profile list.</p>
+      </div>
+      <div slot="content">
+        <section>
+          <h2>Profile</h2>
+          <p>No profile has this asset identifier in the legal entities you may see.</p>
+        </section>
+      </div>
+    </ds-page-layout>
+
+    <!-- A profile of a legal entity the user is not authorised for -->
+    <ds-page-layout pageTitle="FA-00300001" breadcrumbs="Depreciation › Profiles › FA-00300001" backLink="/profiles" data-when="forbidden">
+      <div slot="message">
+        <p role="alert">Profile FA-00300001 cannot be shown: it belongs to LE02, and you are not authorised for this legal entity.</p>
+      </div>
+      <div slot="content">
+        <section>
+          <h2>Profile</h2>
+          <p>Go back to the profile list and choose one of your legal entities.</p>
+        </section>
+      </div>
+    </ds-page-layout>
+
+    <ds-dialog title="Amend profile FA-00020417" kind="form" message="Change the values to amend; the others stay as they are. The schedule and the planned end period follow the new values, and the amendment is recorded in the audit trail." confirmLabel="Amend profile" data-when="amend-form">
+      <ds-form-field label="Method" type="select" options="SL, DB" hint="Leave unchanged to keep the method.">SL</ds-form-field>
+      <ds-form-field label="Useful life (years)" type="number" min="1" max="50" hint="Whole years from 1 to 50." data-focus>5</ds-form-field>
+      <ds-form-field label="Declining-balance rate (%)" type="number" min="0" max="100" hint="Only for method DB."></ds-form-field>
+      <ds-form-field label="Residual value" type="amount" currency="EUR" hint="Setting it records the value as set individually.">500.00</ds-form-field>
+      <ds-form-field label="Reason for the amendment" type="textarea" required hint="At most 500 characters.">Shorter life agreed with plant engineering.</ds-form-field>
+    </ds-dialog>
+
+    <ds-dialog title="Amend profile FA-00020417" kind="form" message="Change the values to amend; the others stay as they are." confirmLabel="Amend profile" data-when="amend-invalid">
+      <ds-form-field label="Method" type="select" options="SL, DB" hint="Leave unchanged to keep the method.">DB</ds-form-field>
+      <ds-form-field label="Useful life (years)" type="number" min="1" max="50" hint="Whole years from 1 to 50." data-error="Enter a whole number of years from 1 to 50." data-focus>51</ds-form-field>
+      <ds-form-field label="Declining-balance rate (%)" type="number" min="0" max="100" hint="Only for method DB." data-error="Enter a rate greater than 0 and at most 100 for the declining-balance method."></ds-form-field>
+      <ds-form-field label="Residual value" type="amount" currency="EUR" hint="Setting it records the value as set individually.">500.00</ds-form-field>
+      <ds-form-field label="Reason for the amendment" type="textarea" required hint="At most 500 characters.">Rate review.</ds-form-field>
+    </ds-dialog>
+
+    <ds-dialog title="Amend profile FA-00020417" kind="form" message="Change the values to amend; the others stay as they are." confirmLabel="Amend profile" data-when="amend-residual-refused">
+      <ds-form-field label="Method" type="select" options="SL, DB" hint="Leave unchanged to keep the method.">SL</ds-form-field>
+      <ds-form-field label="Useful life (years)" type="number" min="1" max="50" hint="Whole years from 1 to 50.">7</ds-form-field>
+      <ds-form-field label="Declining-balance rate (%)" type="number" min="0" max="100" hint="Only for method DB."></ds-form-field>
+      <ds-form-field label="Residual value" type="amount" currency="EUR" hint="Setting it records the value as set individually." data-error="The residual value 10,000.01 EUR is more than the cost of 10,000.00 EUR." data-focus>10,000.01</ds-form-field>
+      <ds-form-field label="Reason for the amendment" type="textarea" required hint="At most 500 characters.">Residual value from the supplier's buy-back offer.</ds-form-field>
+    </ds-dialog>
+
+    <ds-dialog title="Amend profile FA-00020417" kind="form" message="Change the values to amend; the others stay as they are." confirmLabel="Amend profile" data-when="amend-incomplete">
+      <ds-form-field label="Method" type="select" options="SL, DB" hint="Leave unchanged to keep the method." data-error="Change at least one value to amend the profile." data-focus>SL</ds-form-field>
+      <ds-form-field label="Useful life (years)" type="number" min="1" max="50" hint="Whole years from 1 to 50.">7</ds-form-field>
+      <ds-form-field label="Declining-balance rate (%)" type="number" min="0" max="100" hint="Only for method DB."></ds-form-field>
+      <ds-form-field label="Residual value" type="amount" currency="EUR" hint="Setting it records the value as set individually.">500.00</ds-form-field>
+      <ds-form-field label="Reason for the amendment" type="textarea" required hint="At most 500 characters." data-error="Enter the reason for the amendment."></ds-form-field>
+    </ds-dialog>
+
+    <ds-dialog title="Amend profile FA-00140001" kind="form" message="FA-00140001 is depreciated in full in its period of entry into service. You can change its values or remove the low-value treatment." confirmLabel="Amend profile" data-when="amend-low-value">
+      <ds-form-field label="Method" type="select" options="SL, DB" hint="Leave unchanged to keep the method.">SL</ds-form-field>
+      <ds-form-field label="Useful life (years)" type="number" min="1" max="50" hint="Whole years from 1 to 50.">5</ds-form-field>
+      <ds-form-field label="Declining-balance rate (%)" type="number" min="0" max="100" hint="Only for method DB."></ds-form-field>
+      <ds-form-field label="Residual value" type="amount" currency="EUR" hint="Setting it records the value as set individually.">0.00</ds-form-field>
+      <ds-form-field label="Low-value treatment" type="select" options="Keep, Remove" hint="Removing it cannot be undone by an amendment." data-focus>Remove</ds-form-field>
+      <ds-form-field label="Reason for the amendment" type="textarea" required hint="At most 500 characters.">The desk is part of a furniture set depreciated over its useful life.</ds-form-field>
+    </ds-dialog>
+
+    <ds-dialog title="Remove low-value treatment" kind="confirmation" message="FA-00140001 (480.00 EUR, in service 2026-P05) will be depreciated by the general rules: planned end period 2031-P06, 6.00 EUR in each of 2026-P05 to 2026-P12. The treatment cannot be put back by an amendment." confirmLabel="Remove low-value treatment" confirmVariant="danger" data-when="confirm-remove-low-value"></ds-dialog>
+
+    <ds-dialog title="Resolve profile FA-00090001" kind="form" message="FA-00090001 becomes Active with the FURN parameters valid at 01/06/2025. Notices held for it are applied in the order received, and periods already passed are caught up in the next run." confirmLabel="Resolve profile" data-when="resolve-form">
+      <ds-form-field label="Comment" type="textarea" required hint="How you resolved the profile. At most 500 characters." data-focus>FURN parameters and mapping approved; checked against the asset record.</ds-form-field>
+    </ds-dialog>
+
+    <ds-dialog title="Resolve profile FA-00090001" kind="form" message="FA-00090001 becomes Active with the FURN parameters valid at 01/06/2025. Notices held for it are applied in the order received, and periods already passed are caught up in the next run." confirmLabel="Resolve profile" data-when="resolve-comment-missing">
+      <ds-form-field label="Comment" type="textarea" required hint="How you resolved the profile. At most 500 characters." data-error="Enter a comment on how you resolved the profile." data-focus></ds-form-field>
+    </ds-dialog>
+  </body>
+</html>
